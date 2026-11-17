@@ -22,6 +22,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           fetch-depth: 0
+      - name: Public Git tree privacy and redaction gate
+        run: python3 scripts/prepare_publication.py --audit-tracked
       - name: Public source traceability (runtime acceptance evidence withheld)
         run: python3 scripts/traceability.py --check --public-source
       - name: Agent Skill and explicit user-scope contracts
@@ -101,8 +103,10 @@ jobs:
       - name: Native DOCX info, extraction snapshots, pagination and restart
         run: python scripts/document_operations_e2e.py
       - name: Real reference templates, bookmark inventory and atomic text edit
+        if: hashFiles('tests/word_samples/*.docx') != ''
         run: python scripts/word_samples_e2e.py
       - name: DOCX file lifecycle and shared-template copy-only fill
+        if: hashFiles('tests/word_samples/*.docx') != ''
         run: python scripts/document_lifecycle_e2e.py
       - name: Explicit template blocks, concurrent Agent fills and immutable sources
         run: python scripts/template_blocks_e2e.py
@@ -224,6 +228,6 @@ jobs:
         run: rustup toolchain install 1.94.1 --profile minimal --component rustfmt --component clippy
       - name: Native gates including real CLI E2E
         shell: bash
-        run: bash scripts/verify.sh core --force
+        run: bash scripts/verify.sh core --force --public-source
       - name: Release build
         run: cargo build --workspace --release --locked

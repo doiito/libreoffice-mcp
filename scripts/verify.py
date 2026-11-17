@@ -39,11 +39,16 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("scope", choices=("docs", "core"), default="core", nargs="?")
     parser.add_argument("--force", action="store_true", help="explicit CI/release gate even if previously successful")
+    parser.add_argument("--public-source", action="store_true",
+                        help="allow only deliberately withheld local evidence links in a public source checkout")
     args = parser.parse_args()
     os.chdir(ROOT)
     os.environ.setdefault("CCACHE_DIR", str(ROOT/"test-runtime/ccache"))
     # Always validate current ledger, even when core source inputs did not change.
-    subprocess.run([sys.executable, "scripts/traceability.py", "--check"], check=True)
+    traceability = [sys.executable, "scripts/traceability.py", "--check"]
+    if args.public_source:
+        traceability.append("--public-source")
+    subprocess.run(traceability, check=True)
     subprocess.run([sys.executable, "scripts/agent_delivery_gate.py"], check=True)
     subprocess.run([sys.executable, "scripts/sql99_gate.py"], check=True)
     key = fingerprint(args.scope)
@@ -52,7 +57,7 @@ def main():
         print(f"verified unchanged inputs: {key}; {output.relative_to(ROOT)}")
         return 0
     commands = [
-        [sys.executable, "scripts/traceability.py", "--check"],
+        traceability,
         [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"],
     ] if args.scope == "docs" else [
         [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"],

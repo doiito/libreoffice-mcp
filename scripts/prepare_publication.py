@@ -17,6 +17,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import subprocess
 import tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,7 +32,8 @@ PRIVATE_SUFFIXES = {".docx", ".odt", ".xlsx", ".pdf", ".p12", ".pfx",
                     ".sqlite", ".db", ".log", ".run", ".pyc", ".tmp"}
 IPV4 = re.compile(rb"(?<![0-9.])(?:\d{1,3}\.){3}\d{1,3}(?![0-9.])")
 PRIVATE_KEY = re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----")
-LOCAL_PATH = re.compile(rb"/dev" + rb"-data/ai-test/project_report/|/home/[A-Za-z][A-Za-z0-9_-]*/")
+LOCAL_PATH = re.compile(rb"/dev" + rb"-data/ai-test/project_report/|/home/[A-Za-z][A-Za-z0-9_-]*(?=/|\b)")
+LOCAL_BUSINESS_PATH = rb"/dev" + rb"-data/ai-test/project_report/"
 PRIVATE_HOST = re.compile(rb"(?i)\b(?:nas|intranet)\.[A-Za-z0-9.-]+\b")
 
 
@@ -152,6 +154,22 @@ def sanitize_sandbox_archive(destination: Path) -> None:
     catalogue_path.write_text(json.dumps(catalogue, ensure_ascii=False, indent=2) + "\n")
 
 
+def inspect_data(relative: str, data: bytes) -> None:
+    if PRIVATE_KEY.search(data) and not public_test_certificate(relative):
+        raise ValueError("private key material outside deterministic public test fixture: " + relative)
+    if LOCAL_PATH.search(data):
+        raise ValueError("private local path in publication: " + relative)
+    if PRIVATE_HOST.search(data):
+        raise ValueError("private host name in publication: " + relative)
+    for match in IPV4.finditer(data):
+        try:
+            address = ipaddress.ip_address(match.group().decode("ascii"))
+        except ValueError:
+            continue
+        if address.is_global:
+            raise ValueError("public IP address in publication: " + relative)
+
+
 def inspect(destination: Path) -> tuple[int, int]:
     files = 0
     total = 0
@@ -164,26 +182,53 @@ def inspect(destination: Path) -> tuple[int, int]:
         data = path.read_bytes()
         files += 1
         total += len(data)
-        if PRIVATE_KEY.search(data) and not public_test_certificate(relative):
-            raise ValueError("private key material outside deterministic public test fixture: " + relative)
-        if LOCAL_PATH.search(data):
-            raise ValueError("private local path in publication: " + relative)
-        if PRIVATE_HOST.search(data):
-            raise ValueError("private host name in publication: " + relative)
-        for match in IPV4.finditer(data):
-            try:
-                address = ipaddress.ip_address(match.group().decode("ascii"))
-            except ValueError:
-                continue
-            if address.is_global:
-                raise ValueError("public IP address in publication: " + relative)
+        inspect_data(relative, data)
     return files, total
+
+
+def audit_tracked() -> None:
+    names = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).split(b"\0")[:-1]
+    if not names:
+        raise ValueError("Git index is empty")
+    required = {"README.md", ".gitignore", "scripts/prepare_publication.py",
+                "integration/osv-sandbox/document-channel-lock.json"}
+    present = set()
+    for entry in names:
+        relative = entry.decode("utf-8")
+        present.add(relative)
+        evidence = relative.startswith("docs/testing/evidence/") and relative.endswith(".json")
+        if excluded(relative, False) and not evidence:
+            raise ValueError("private or generated path tracked: " + relative)
+        data = subprocess.check_output(["git", "show", ":" + relative], cwd=ROOT)
+        if evidence:
+            record = json.loads(data)
+            if record.get("publication") != "redacted-local-evidence-digest" or \
+               not re.fullmatch(r"[0-9a-f]{64}", record.get("full_report_sha256", "")):
+                raise ValueError("raw acceptance evidence tracked: " + relative)
+        inspect_data(relative, data)
+    if not required <= present:
+        raise ValueError("required publication source missing")
+    for name in ("document-channel-base.tar.gz", "document-channel-extra.tar.gz"):
+        path = ROOT / "integration/osv-sandbox" / name
+        with tarfile.open(path, "r:gz") as archive:
+            for item in archive:
+                if not item.isfile():
+                    raise ValueError("non-file in published sandbox source")
+                data = archive.extractfile(item).read()
+                if PRIVATE_HOST.search(data) or LOCAL_BUSINESS_PATH in data:
+                    raise ValueError("private environment in sandbox source archive: " + item.name)
+    print("Git index publication privacy gate: passed (" + str(len(names)) + " files)")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--destination", type=Path, required=True)
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--destination", type=Path)
+    action.add_argument("--audit-tracked", action="store_true")
     args = parser.parse_args()
+    if args.audit_tracked:
+        audit_tracked()
+        return
     destination = args.destination.resolve()
     runtime = (ROOT / "test-runtime").resolve()
     if not destination.is_relative_to(runtime) or destination == runtime:

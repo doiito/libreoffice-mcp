@@ -12,6 +12,9 @@ CORPUS=importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CORPUS)
 
 
+@unittest.skipUnless((ROOT / "tests/word_samples.manifest.json").is_file()
+                     and (ROOT / "tests/word_samples").is_dir(),
+                     "private reviewed template corpus is not distributed in public source")
 class ReferenceCorpusTests(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory()

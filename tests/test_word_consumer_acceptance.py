@@ -13,6 +13,8 @@ GATE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(GATE)
 
 
+@unittest.skipUnless(GATE.MANIFEST.is_file(),
+                     "private reviewed template manifest is not distributed in public source")
 class WordConsumerAcceptanceTests(unittest.TestCase):
     def record(self):
         manifest = json.loads(GATE.MANIFEST.read_text())
