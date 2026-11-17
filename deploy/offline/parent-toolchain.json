@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "rust": "1.98.1",
+  "host_gcc": "14.2.0",
+  "musl_gcc": "14.2.0",
+  "architectures": [
+    "x86_64",
+    "aarch64"
+  ],
+  "reference_sha256": {
+    "deploy/build-release.sh": "aac5a04752eb4aa8788fc88625f279dd7c98628c24b18454fa2d10b265d71582",
+    "deploy/tests/validate-offline-bundle.sh": "a901af114367f114e6481ee6c4c9e3b1c8bcced574a3812aad8c841b6e249f58",
+    "tests/udkp_build_cpu_musl_check.sh": "8efd59e22bdaac7b80e8c167f9983992847aa0c721642b2b1952c236884bed5a",
+    "udkp/rust-toolchain.toml": "a7a23801522d469e93021507fc88e9f5651056fce0e6aa22b3d3157c5f3dc6fe"
+  }
+}

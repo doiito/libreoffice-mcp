@@ -1,0 +1,83 @@
+[database]
+# sqlite is the default embedded metadata backend. PostgreSQL/MariaDB require
+# the production database adapter and a separate 0600 credentials file.
+backend = "sqlite"
+
+[server]
+startup_timeout_secs = 60
+maintenance_timeout_secs = 5
+shutdown_timeout_secs = 15
+transport = ["stdio"]
+max_concurrency = 4
+sync_fast_path_ms = 3000
+
+[workspace]
+root = "./lomcp-data"
+max_upload_mb = 50
+artifact_retention_days = 7
+
+[fidelity]
+reject_signed = true
+reject_macro = true
+allow_strict_ooxml = false
+
+[llm]
+# Provider execution is fail-closed and disabled until an administrator opts in.
+enabled = false
+opt_in_default = false
+context_budget_tokens = 8192
+batch_tags_per_request = 40
+output_reserve_tokens = 2048
+max_job_tokens = 32768
+high_risk_patterns = ["金额", "日期", "签名", "盖章", "身份证", "税号", "账号", "甲方", "乙方"]
+allow_assumed = false
+daily_token_budget = 2000000
+redact_context = true
+request_timeout_secs = 300
+prompt_version = "1.0.0"
+max_retained_calls_global = 100000
+max_retained_calls_per_tenant = 10000
+audit_retention_days = 90
+audit_global_mb = 128
+audit_tenant_mb = 32
+audit_job_mb = 16
+audit_global_rows = 8192
+audit_tenant_rows = 2048
+
+# Secrets never belong in TOML. To enable a provider, set enabled=true,
+# uncomment exactly one provider table, and export the named environment variable.
+# [llm.provider]
+# protocol = "open_ai_chat"
+# endpoint = "https://provider.example/v1/chat/completions"
+# model = "operator-approved-model"
+# api_key_env = "LOMCP_LLM_API_KEY"
+# format = "json_schema"
+# openai_token_field = "max_completion_tokens"
+# allow_loopback_http = false
+# timeout_secs = 120
+# For protocol="anthropic_messages", also set anthropic_version="YYYY-MM-DD".
+
+[lo_bridge]
+soffice_path = "auto"
+# Global LO process ceiling across all documents and Agent sessions.
+# Change this value and restart the service to apply it.
+workers = 2
+max_queue = 128
+memory_watermark_mb = 600
+recycle_after_tasks = 100
+profile_ttl_secs = 3600
+convert_timeout_secs = 60
+terminate_grace_secs = 5
+sidecar = "off"
+max_buffered_mb = 256
+
+[sandbox]
+backend = "firecracker-linux"
+source_dir = "/opt/osv-sandbox"
+# Configure the deployed sandbox mTLS API before enabling LO execution.
+# endpoint = "https://sandbox.example:8443"
+# ca_file = "/etc/lomcp/sandbox-ca.pem"
+# client_cert_file = "/etc/lomcp/sandbox-client.pem"
+# client_key_file = "/etc/lomcp/sandbox-client.key"
+# bearer_token_file = "/etc/lomcp/sandbox.token"
+# 默认storage.backend="local"；RustFS/S3/MinIO配置见lomcp.s3.example.toml。

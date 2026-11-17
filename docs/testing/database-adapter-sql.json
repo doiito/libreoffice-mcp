@@ -1,0 +1,739 @@
+{
+  "schema_version": 1,
+  "adr": "0050",
+  "reviewed_adrs": [
+    "0049",
+    "0050"
+  ],
+  "review": "2026-11-03 explicit review: parent-row writer gate, fixed public search_path, per-step independent schema profiles/catalog queries, single-service keeper/proof advisory locks and database-visible ownership validation; retains five prior portability fixes. Supersedes archived ADR-0049 adapter review without modifying immutable legacy debt. No directory exemptions or automatic refresh.",
+  "entries": [
+    {
+      "path": "crates/job-store/src/database/external.rs",
+      "kind": "inline-sql",
+      "sha256": "44020020c055c2a1c5a16b4c9e7ca4aade9381e182de7b6981853ef5237b1ae1",
+      "count": 1,
+      "category": "adapter_control",
+      "rust_literal": "SET SESSION time_zone = '+00:00'"
+    },
+    {
+      "path": "crates/job-store/src/database/external.rs",
+      "kind": "inline-sql",
+      "sha256": "46bf93c73fe103a2d16284b2f0731a679cb7239ce6ea685b62ec11048479bd26",
+      "count": 1,
+      "category": "adapter_control",
+      "rust_literal": "SET search_path = public, pg_catalog"
+    },
+    {
+      "path": "crates/job-store/src/database/external.rs",
+      "kind": "inline-sql",
+      "sha256": "552522245e994639fa6d7a7598b191dfab84161a882e1ce660ab668937633721",
+      "count": 1,
+      "category": "adapter_control",
+      "rust_literal": "SET TIME ZONE 'UTC'"
+    },
+    {
+      "path": "crates/job-store/src/database/external.rs",
+      "kind": "inline-sql",
+      "sha256": "587fa628a9fe4642ac0e22825a97e81d388af674f7251a9fb699f96901dcb710",
+      "count": 1,
+      "category": "adapter_control",
+      "rust_literal": "ROLLBACK"
+    },
+    {
+      "path": "crates/job-store/src/database/external.rs",
+      "kind": "inline-sql",
+      "sha256": "79663c1d3b43ceaf9ee728e501c64b57ae2e4d6cb36ff5c65eddcda1de27342f",
+      "count": 1,
+      "category": "adapter_control",
+      "rust_literal": "COMMIT"
+    },
+    {
+      "path": "crates/job-store/src/database/external.rs",
+      "kind": "inline-sql",
+      "sha256": "a8402858d4f1e1d27afee976520485ebb4b96a5387355b823f0d0b8079729032",
+      "count": 1,
+      "category": "adapter_control",
+      "rust_literal": "BEGIN"
+    },
+    {
+      "path": "crates/job-store/src/database/external.rs",
+      "kind": "inline-sql",
+      "sha256": "df11d272ac580c112d57f2eab0646362e6c3d72804f2d38b7f3a0c4d588e0562",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT ?1,?2"
+    },
+    {
+      "path": "crates/job-store/src/database/external.rs",
+      "kind": "inline-sql",
+      "sha256": "e004ebd5b5532a4b85984a62f8ad48a81aa3460c1ca07701f386135d72cdecf5",
+      "count": 1,
+      "category": "adapter_control",
+      "rust_literal": "SELECT 1"
+    },
+    {
+      "path": "crates/job-store/src/database/external.rs",
+      "kind": "inline-sql",
+      "sha256": "e2008aeffce5730fc08686d0deb10e0ac6d97ea898c95a7545f95ead7aff9cda",
+      "count": 1,
+      "category": "adapter_control",
+      "rust_literal": "SET NAMES utf8mb4 COLLATE utf8mb4_nopad_bin"
+    },
+    {
+      "path": "crates/job-store/src/database/external.rs",
+      "kind": "inline-sql",
+      "sha256": "ec6d3f009a56303cce503435b2da9cf8ea0338a9c0636cc3b58a13020960db02",
+      "count": 1,
+      "category": "adapter_control",
+      "rust_literal": "SET SESSION max_statement_time = ?"
+    },
+    {
+      "path": "crates/job-store/src/database/external.rs",
+      "kind": "inline-sql",
+      "sha256": "ef60645913dd9c3d20df3558e3c85503f38d8eeeea9105d0ee141f07db827b57",
+      "count": 1,
+      "category": "adapter_control",
+      "rust_literal": "SET SESSION sql_mode = 'ANSI_QUOTES,STRICT_ALL_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'"
+    },
+    {
+      "path": "crates/job-store/src/database/external.rs",
+      "kind": "inline-sql",
+      "sha256": "f912eb5c376fb6ecfcd85784528270ff89baa3f214b1f082f00fa774b588d9df",
+      "count": 1,
+      "category": "adapter_control",
+      "rust_literal": "SELECT set_config('statement_timeout',$1,false)"
+    },
+    {
+      "path": "crates/job-store/src/database/facade.rs",
+      "kind": "inline-sql",
+      "sha256": "4c0d00189de748e04287f4c7f91a8224e8d68ffa3cfc1049e301a2e61caf78f5",
+      "count": 1,
+      "category": "adapter_control",
+      "rust_literal": "SELECT singleton FROM store_config WHERE singleton=1 FOR UPDATE"
+    },
+    {
+      "path": "crates/job-store/src/database/facade.rs",
+      "kind": "inline-sql",
+      "sha256": "94ffdce5ed410ddf51e152f7ce2890bc103dcfc92f4696745af1bec92c96063e",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT id,body,payload FROM values_test WHERE id=?1"
+    },
+    {
+      "path": "crates/job-store/src/database/facade.rs",
+      "kind": "inline-sql",
+      "sha256": "9d3181ac1dbc0313453314b3ad8cb85a6cc7e94c0a995546d8d81d11aa58a09a",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT id FROM values_test WHERE id=?1"
+    },
+    {
+      "path": "crates/job-store/src/database/facade.rs",
+      "kind": "inline-sql",
+      "sha256": "a19f6f2ac9352eca56c22a0b74c15338c2defee1b2e6d82ddcef1e9996e2f8c9",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT count(*) FROM values_test"
+    },
+    {
+      "path": "crates/job-store/src/database/facade.rs",
+      "kind": "inline-sql",
+      "sha256": "c7e693e1f70573688dee58eccb8bac38346ebd8e7c3ae7fcdaacc92f7f0777fb",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "CREATE TABLE values_test(id INTEGER PRIMARY KEY, body TEXT, payload BLOB)"
+    },
+    {
+      "path": "crates/job-store/src/database/facade.rs",
+      "kind": "inline-sql",
+      "sha256": "d09e5105e93c68674e1be2b4cd9d333f1222c7934e34928d5c72692d1a2770f4",
+      "count": 2,
+      "category": "adapter_test_fixture",
+      "rust_literal": "INSERT INTO values_test(id,body,payload) VALUES(?1,?2,?3)"
+    },
+    {
+      "path": "crates/job-store/src/database/ownership.rs",
+      "kind": "inline-sql",
+      "sha256": "725e96142dc1e783d6c26e33831ec83f11fbc16c2b947692a0fbe8e41ee929e6",
+      "count": 1,
+      "category": "adapter_control",
+      "rust_literal": "SELECT pg_catalog.pg_try_advisory_lock(pg_catalog.hashtextextended('lomcp-service:' || pg_catalog.current_database(),0))"
+    },
+    {
+      "path": "crates/job-store/src/database/ownership.rs",
+      "kind": "inline-sql",
+      "sha256": "87cfc41641c892a5df99cae93c74bde6cd5dc3f093785ca3196e9fe85ad13351",
+      "count": 1,
+      "category": "adapter_control",
+      "rust_literal": "SELECT CAST(IS_USED_LOCK(?2)=?1 AS SIGNED)"
+    },
+    {
+      "path": "crates/job-store/src/database/ownership.rs",
+      "kind": "inline-sql",
+      "sha256": "a5f69104d8f8a17e4621090fe407a9e6df9c2565f8f0efcc6d414a6a1fee5403",
+      "count": 1,
+      "category": "adapter_control",
+      "rust_literal": "SELECT CAST(CONNECTION_ID() AS SIGNED)"
+    },
+    {
+      "path": "crates/job-store/src/database/ownership.rs",
+      "kind": "inline-sql",
+      "sha256": "aaad3f81b7461e9e1244a73a1b3b008edd79c158543cb14af5901ad6005932d4",
+      "count": 1,
+      "category": "adapter_control",
+      "rust_literal": "SELECT GET_LOCK(?1,0)"
+    },
+    {
+      "path": "crates/job-store/src/database/ownership.rs",
+      "kind": "inline-sql",
+      "sha256": "ab3609bc12683b6072bf9639e3a2eb176f015a3eb64178075a3565ffe3832e94",
+      "count": 1,
+      "category": "adapter_control",
+      "rust_literal": "SELECT EXISTS(SELECT 1 FROM pg_catalog.pg_locks WHERE locktype='advisory' AND pid=?1 AND granted AND database=(SELECT oid FROM pg_catalog.pg_database WHERE datname=pg_catalog.current_database()) AND classid=((pg_catalog.hashtextextended(?2,0)>>32)&4294967295)::oid AND objid=(pg_catalog.hashtextextended(?2,0)&4294967295)::oid AND objsubid=1)"
+    },
+    {
+      "path": "crates/job-store/src/database/ownership.rs",
+      "kind": "inline-sql",
+      "sha256": "b11e7057e098fb36df02cdf535827175f82ef05198a11662c8a4b18931aab363",
+      "count": 1,
+      "category": "adapter_control",
+      "rust_literal": "SELECT pg_catalog.pg_backend_pid()"
+    },
+    {
+      "path": "crates/job-store/src/database/ownership.rs",
+      "kind": "inline-sql",
+      "sha256": "b49155ffc4445da97bd9e673900b82b4a5ef0f339baad0afa702226a53de6ba4",
+      "count": 1,
+      "category": "adapter_control",
+      "rust_literal": "SELECT GET_LOCK(CONCAT('lomcp-service:',LEFT(SHA2(DATABASE(),256),40)),0)"
+    },
+    {
+      "path": "crates/job-store/src/database/ownership.rs",
+      "kind": "inline-sql",
+      "sha256": "bf54e3e8f1b36e2be6c626963c813c3936c81cbd4467442b896471d66670b49b",
+      "count": 1,
+      "category": "adapter_control",
+      "rust_literal": "SELECT pg_catalog.pg_try_advisory_lock(pg_catalog.hashtextextended(?1,0))"
+    },
+    {
+      "path": "crates/job-store/src/database/schema.rs",
+      "kind": "inline-sql",
+      "sha256": "146ae730a620951814e873cac235b718d5910fc617866e14414da6201cb51905",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT RELEASE_LOCK(CONCAT('lomcp-schema:',DATABASE()))"
+    },
+    {
+      "path": "crates/job-store/src/database/schema.rs",
+      "kind": "inline-sql",
+      "sha256": "3274969a84f0cc20e2e7da17f68c9a72930750c966377817fd9bc9ce43f6caf2",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT CAST(COUNT(*) AS BIGINT) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE'"
+    },
+    {
+      "path": "crates/job-store/src/database/schema.rs",
+      "kind": "inline-sql",
+      "sha256": "3d0a628b48f5d6fb6ef36336730345169d8589adfaec2fe169b61762a1470635",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT schema_version,source_sha256,authority_sha256,physical_sha256,state,migration_step FROM lomcp_schema WHERE singleton=1"
+    },
+    {
+      "path": "crates/job-store/src/database/schema.rs",
+      "kind": "inline-sql",
+      "sha256": "56348c3b49c1e1c84a49f62c130e727b6f484755af548a7f743068a338f79c4c",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "-- header;\\nCREATE TABLE x (v TEXT CHECK(v='a;''b')); /* ; */ SELECT \\\"列;\\\";"
+    },
+    {
+      "path": "crates/job-store/src/database/schema.rs",
+      "kind": "inline-sql",
+      "sha256": "71607198794a1b6cd5e2972ff533a9ceae5b6d0cacc607d0eafb861fd7e12cee",
+      "count": 2,
+      "category": "adapter_metadata",
+      "rust_literal": "UPDATE lomcp_schema SET migration_step=?1 WHERE singleton=1 AND state='applying'"
+    },
+    {
+      "path": "crates/job-store/src/database/schema.rs",
+      "kind": "inline-sql",
+      "sha256": "788a9e4d6e57caf2443fb6f78d6b99a12daf71b7f33a374b152bfcb3e47d6838",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT policy FROM store_config WHERE singleton=1"
+    },
+    {
+      "path": "crates/job-store/src/database/schema.rs",
+      "kind": "inline-sql",
+      "sha256": "7ac978593d0ea445f5ef7b54f7cb7bb0bb591cfb87dc037d09edccca6db86549",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "INSERT INTO store_config(singleton,policy) VALUES(1,?1)"
+    },
+    {
+      "path": "crates/job-store/src/database/schema.rs",
+      "kind": "inline-sql",
+      "sha256": "7f4051e809fc03ce99a53d70ccbe35f8e9816549ac127d9e354dec744bce4142",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT EXISTS(SELECT 1 FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE' AND table_name=?1)"
+    },
+    {
+      "path": "crates/job-store/src/database/schema.rs",
+      "kind": "inline-sql",
+      "sha256": "8033dca9aea4d3dfd0984595627d3819adcaaac2f2e1a6a10e58c66e4872ceeb",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "CREATE TABLE "
+    },
+    {
+      "path": "crates/job-store/src/database/schema.rs",
+      "kind": "inline-sql",
+      "sha256": "868e7fd1b1f4fe8aa5032a6c0791a8227a22baa05452611a765f248742e9a427",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT GET_LOCK(CONCAT('lomcp-schema:',DATABASE()),30)"
+    },
+    {
+      "path": "crates/job-store/src/database/schema.rs",
+      "kind": "inline-sql",
+      "sha256": "9309679e3c437a0fb52b2a3f30408bac281dfc1c4e12716d91e90e61d557981b",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT \\\"列;\\\""
+    },
+    {
+      "path": "crates/job-store/src/database/schema.rs",
+      "kind": "inline-sql",
+      "sha256": "989c568da52043a8b4ed08e234716ec6f69a2e41ca6c2ae893f8a2fc30be5a77",
+      "count": 2,
+      "category": "adapter_metadata",
+      "rust_literal": "INSERT INTO lomcp_schema(singleton,schema_version,source_sha256,authority_sha256,physical_sha256,state,migration_step,applied_at) VALUES(1,?1,?2,?3,NULL,'applying',?4,?5)"
+    },
+    {
+      "path": "crates/job-store/src/database/schema.rs",
+      "kind": "inline-sql",
+      "sha256": "cb486cdf7d123e0cd49e22e9478228421d4aa4361e0882808149b8efffe377b2",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "UPDATE lomcp_schema SET physical_sha256=?1,state='active',applied_at=?2 WHERE singleton=1 AND state='applying' AND physical_sha256 IS NULL"
+    },
+    {
+      "path": "crates/job-store/src/database/schema.rs",
+      "kind": "inline-sql",
+      "sha256": "dc614a57013c6045bdb72ab2302ca2cf856192ff527860dfedea33645622c662",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "UPDATE lomcp_schema SET physical_sha256=?1,state='active',migration_step=?2,applied_at=?3 WHERE singleton=1 AND state='applying'"
+    },
+    {
+      "path": "crates/job-store/src/database/schema.rs",
+      "kind": "inline-sql",
+      "sha256": "df1f1d15d442789a5b9c81cdddf44d88d5748499cc48865023ddc1ff1587d0f6",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT version()"
+    },
+    {
+      "path": "crates/job-store/src/database/schema.rs",
+      "kind": "inline-sql",
+      "sha256": "e004ebd5b5532a4b85984a62f8ad48a81aa3460c1ca07701f386135d72cdecf5",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT 1"
+    },
+    {
+      "path": "crates/job-store/src/database/schema.rs",
+      "kind": "inline-sql",
+      "sha256": "e6cf1dbaaf6760a2540e77335211144076ea546611bca17ae1beb029d5cfd9db",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "CREATE TABLE x (v TEXT CHECK(v='a;''b'))"
+    },
+    {
+      "path": "crates/job-store/src/database/schema.rs",
+      "kind": "inline-sql",
+      "sha256": "ed252aff51b14206bf787a45124afcfc3431ccfddeef8d867754ed202e5ef7d8",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT CAST(1 AS BIGINT) FROM pg_advisory_xact_lock(hashtextextended(current_database(),0))"
+    },
+    {
+      "path": "crates/job-store/src/database/schema.rs",
+      "kind": "inline-sql",
+      "sha256": "f7b1272e887b3aabf9752ede3a27174586e902b0e30f0ed1315a297dce9a4752",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT CAST(COUNT(*) AS SIGNED) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_type='BASE TABLE'"
+    },
+    {
+      "path": "crates/job-store/src/database/schema.rs",
+      "kind": "inline-sql",
+      "sha256": "fb85e1bbaeaddb2fc52d48a8781030f63d6002cd92d1e9194b27240442300528",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT 'unterminated;"
+    },
+    {
+      "path": "crates/job-store/src/database/schema.rs",
+      "kind": "inline-sql",
+      "sha256": "fcb75baa9bd5be2cc718dd82b17ff0bf8da6a3ab5eb83afe03b6d765b1760947",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT EXISTS(SELECT 1 FROM information_schema.tables WHERE table_schema=DATABASE() AND table_type='BASE TABLE' AND table_name=?1)"
+    },
+    {
+      "path": "crates/job-store/src/database/schema_queries.rs",
+      "kind": "inline-sql",
+      "sha256": "0009d39d3bb6f995012b7538d16b72f06ee7935affba34fad444cc7b75284247",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT CONVERT(concat_ws('|','index',table_name,index_name,CAST(non_unique AS CHAR),CAST(seq_in_index AS CHAR),column_name,coalesce(CAST(sub_part AS CHAR),''),coalesce(collation,''),index_type,coalesce(ignored,'')) USING utf8mb4) COLLATE utf8mb4_general_ci FROM information_schema.statistics WHERE table_schema=DATABASE() ORDER BY table_name,index_name,seq_in_index"
+    },
+    {
+      "path": "crates/job-store/src/database/schema_queries.rs",
+      "kind": "inline-sql",
+      "sha256": "0cf8eb7569b0364e17b3f3b4a2ac1797eeec7cf2f5fe66a793d39459b677dfdb",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT concat_ws('|','policy',tablename,policyname,permissive,cmd,coalesce(qual,''),coalesce(with_check,'')) FROM pg_catalog.pg_policies WHERE schemaname='public' ORDER BY tablename,policyname"
+    },
+    {
+      "path": "crates/job-store/src/database/schema_queries.rs",
+      "kind": "inline-sql",
+      "sha256": "0d7c3d139df479cf9c256e1f1dcc364666eb490fb87354515506fcbbbd7a4d5b",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT CONVERT(concat_ws('|','column',table_name,CAST(ordinal_position AS CHAR),column_name,column_type,coalesce(CAST(character_maximum_length AS CHAR),''),coalesce(CAST(numeric_precision AS CHAR),''),coalesce(CAST(numeric_scale AS CHAR),''),is_nullable,coalesce(collation_name,''),coalesce(column_default,''),extra,coalesce(generation_expression,'')) USING utf8mb4) COLLATE utf8mb4_general_ci FROM information_schema.columns WHERE table_schema=DATABASE() ORDER BY table_name,ordinal_position"
+    },
+    {
+      "path": "crates/job-store/src/database/schema_queries.rs",
+      "kind": "inline-sql",
+      "sha256": "2b3269f20d12dc014718f027490b057c9a4ecd7d3c0369cdd59d909f9745813a",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT CONVERT(concat_ws('|','key',table_name,constraint_name,CAST(ordinal_position AS CHAR),column_name,coalesce(referenced_table_name,''),coalesce(referenced_column_name,'')) USING utf8mb4) COLLATE utf8mb4_general_ci FROM information_schema.key_column_usage WHERE table_schema=DATABASE() ORDER BY table_name,constraint_name,ordinal_position"
+    },
+    {
+      "path": "crates/job-store/src/database/schema_queries.rs",
+      "kind": "inline-sql",
+      "sha256": "2ece795350b1b8d1248e22ecd677d493af8d0e436aabf935944d92320baf3bd2",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT CONVERT(concat_ws('|','foreign',table_name,constraint_name,referenced_table_name,unique_constraint_name,match_option,update_rule,delete_rule) USING utf8mb4) COLLATE utf8mb4_general_ci FROM information_schema.referential_constraints WHERE constraint_schema=DATABASE() ORDER BY table_name,constraint_name"
+    },
+    {
+      "path": "crates/job-store/src/database/schema_queries.rs",
+      "kind": "inline-sql",
+      "sha256": "392ad5914f2e52f65a776dc965917d187ace0aa60a05143d361ea12510f3a0a8",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT CONVERT(concat_ws('|','routine',routine_name,routine_type) USING utf8mb4) COLLATE utf8mb4_general_ci FROM information_schema.routines WHERE routine_schema=DATABASE() ORDER BY routine_name,routine_type"
+    },
+    {
+      "path": "crates/job-store/src/database/schema_queries.rs",
+      "kind": "inline-sql",
+      "sha256": "5605caa25c4860028c2603c0d24a7e66554cc67036f2e9e93fe8e1c1570ad25a",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT concat_ws('|','relation',relation.relname,relation.relkind::text,relation.relpersistence::text,relation.relrowsecurity::text,relation.relforcerowsecurity::text,relation.relispartition::text) FROM pg_catalog.pg_class relation JOIN pg_catalog.pg_namespace namespace ON namespace.oid=relation.relnamespace WHERE namespace.nspname='public' ORDER BY relation.relname"
+    },
+    {
+      "path": "crates/job-store/src/database/schema_queries.rs",
+      "kind": "inline-sql",
+      "sha256": "5b13237ac7dfb05a28c572b0620a9efa2e1431cf9c15dd218908e784b002965c",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT CONVERT(concat_ws('|','constraint',table_row.table_name,table_row.constraint_name,table_row.constraint_type,coalesce(check_row.check_clause,'')) USING utf8mb4) COLLATE utf8mb4_general_ci FROM information_schema.table_constraints table_row LEFT JOIN information_schema.check_constraints check_row ON check_row.constraint_schema=table_row.constraint_schema AND check_row.table_name=table_row.table_name AND check_row.constraint_name=table_row.constraint_name WHERE table_row.table_schema=DATABASE() ORDER BY table_row.table_name,table_row.constraint_name"
+    },
+    {
+      "path": "crates/job-store/src/database/schema_queries.rs",
+      "kind": "inline-sql",
+      "sha256": "5c2b9b25b4d03036b6dfd0a19d91e57ba09e83030c12576e298a3b569894105f",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT concat_ws('|','column',table_name,ordinal_position::text,column_name,data_type,coalesce(character_maximum_length::text,''),coalesce(numeric_precision::text,''),coalesce(numeric_scale::text,''),is_nullable,coalesce(collation_name,''),coalesce(column_default,''),is_identity,coalesce(identity_generation,''),is_generated,coalesce(generation_expression,'')) FROM information_schema.columns WHERE table_schema='public' ORDER BY table_name,ordinal_position"
+    },
+    {
+      "path": "crates/job-store/src/database/schema_queries.rs",
+      "kind": "inline-sql",
+      "sha256": "718d6962053ad93b8b324b7ee5b93839742bdda121a3328cc85b4eccbe0d3732",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT concat_ws('|','index',table_row.relname,index_row.relname,pg_get_indexdef(index_meta.indexrelid),index_meta.indisvalid::text,index_meta.indisready::text) FROM pg_catalog.pg_index index_meta JOIN pg_catalog.pg_class table_row ON table_row.oid=index_meta.indrelid JOIN pg_catalog.pg_class index_row ON index_row.oid=index_meta.indexrelid JOIN pg_catalog.pg_namespace namespace ON namespace.oid=table_row.relnamespace WHERE namespace.nspname='public' ORDER BY table_row.relname,index_row.relname"
+    },
+    {
+      "path": "crates/job-store/src/database/schema_queries.rs",
+      "kind": "inline-sql",
+      "sha256": "9ec5c549b94b1e340b381cf02565501a83e79a9f656acfe803f7b69cb87b828b",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT concat_ws('|','routine',routine.proname,routine.prokind::text,pg_get_function_identity_arguments(routine.oid)) FROM pg_catalog.pg_proc routine JOIN pg_catalog.pg_namespace namespace ON namespace.oid=routine.pronamespace WHERE namespace.nspname='public' ORDER BY routine.proname,pg_get_function_identity_arguments(routine.oid)"
+    },
+    {
+      "path": "crates/job-store/src/database/schema_queries.rs",
+      "kind": "inline-sql",
+      "sha256": "a74665b9ac675389956021bd6a9226ee868292bffdac6f87e1a3bcf954ec13af",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT CONVERT(concat_ws('|','trigger',event_object_table,trigger_name,action_timing,event_manipulation,action_statement) USING utf8mb4) COLLATE utf8mb4_general_ci FROM information_schema.triggers WHERE trigger_schema=DATABASE() ORDER BY event_object_table,trigger_name"
+    },
+    {
+      "path": "crates/job-store/src/database/schema_queries.rs",
+      "kind": "inline-sql",
+      "sha256": "b44c57a791ffc6a5a9e24670a840f654437e27ee6525ef39f6baa2cadd92edb8",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT concat_ws('|','constraint',relation.relname,constraint_row.conname,constraint_row.contype::text,pg_get_constraintdef(constraint_row.oid,true),constraint_row.convalidated::text) FROM pg_catalog.pg_constraint constraint_row JOIN pg_catalog.pg_class relation ON relation.oid=constraint_row.conrelid JOIN pg_catalog.pg_namespace namespace ON namespace.oid=relation.relnamespace WHERE namespace.nspname='public' ORDER BY relation.relname,constraint_row.conname"
+    },
+    {
+      "path": "crates/job-store/src/database/schema_queries.rs",
+      "kind": "inline-sql",
+      "sha256": "d0dd508cb7112ca69f8f436b69f26822e09fb48ee68e838dd1565847289a61c6",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT CONVERT(concat_ws('|','event',event_name,status,event_definition) USING utf8mb4) COLLATE utf8mb4_general_ci FROM information_schema.events WHERE event_schema=DATABASE() ORDER BY event_name"
+    },
+    {
+      "path": "crates/job-store/src/database/schema_queries.rs",
+      "kind": "inline-sql",
+      "sha256": "d6d34b6460cd2eb9a389c8b185c08d732cd632c9bd5b300d424baaad60630e74",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT concat_ws('|','trigger',relation.relname,trigger_row.tgname,pg_get_triggerdef(trigger_row.oid,true),trigger_row.tgenabled::text) FROM pg_catalog.pg_trigger trigger_row JOIN pg_catalog.pg_class relation ON relation.oid=trigger_row.tgrelid JOIN pg_catalog.pg_namespace namespace ON namespace.oid=relation.relnamespace WHERE namespace.nspname='public' AND NOT trigger_row.tgisinternal ORDER BY relation.relname,trigger_row.tgname"
+    },
+    {
+      "path": "crates/job-store/src/database/schema_queries.rs",
+      "kind": "inline-sql",
+      "sha256": "fb3a8e018cafdd5e590ddd924646bfba1f9166c2ef74738e84ceb426f53e4c9f",
+      "count": 1,
+      "category": "adapter_metadata",
+      "rust_literal": "SELECT CONVERT(concat_ws('|','table',table_name,table_type,coalesce(engine,''),coalesce(table_collation,''),coalesce(create_options,'')) USING utf8mb4) COLLATE utf8mb4_general_ci FROM information_schema.tables WHERE table_schema=DATABASE() ORDER BY table_name"
+    },
+    {
+      "path": "crates/job-store/src/database.rs",
+      "kind": "inline-sql",
+      "sha256": "1ae83259da8693eb762872b7940261f227625b7af81c618ffffe1465f9fc0ce2",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT ?1,?"
+    },
+    {
+      "path": "crates/job-store/src/database.rs",
+      "kind": "inline-sql",
+      "sha256": "1ca059b15b0d4efcc222add705728bcc8bb3d7d457aaae577222a896722f4d7c",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT $1 -- 中文 ?2"
+    },
+    {
+      "path": "crates/job-store/src/database.rs",
+      "kind": "inline-sql",
+      "sha256": "3d0965a818b18ef27add25c646c955b64c75765bb896774f35c9e66a66acdc91",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT ?2"
+    },
+    {
+      "path": "crates/job-store/src/database.rs",
+      "kind": "inline-sql",
+      "sha256": "51dc149b60fbc20d867c13d28f299f5a231b7359184430d8c0ecf07b2d7fd259",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT ?01"
+    },
+    {
+      "path": "crates/job-store/src/database.rs",
+      "kind": "inline-sql",
+      "sha256": "6121e5c082987176694eb4251377e1e9800397f71d4b95585d55974a13d5b611",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT ? /* unfinished"
+    },
+    {
+      "path": "crates/job-store/src/database.rs",
+      "kind": "inline-sql",
+      "sha256": "70feddb4e66230b3a3e6743c59c785e4bba0a2cbe4f9f406deac1afd95f8488c",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT '金额 ''?1''', \"中文\"\"?2\" FROM t WHERE tenant=?1"
+    },
+    {
+      "path": "crates/job-store/src/database.rs",
+      "kind": "inline-sql",
+      "sha256": "75f90b506934af7c1ff23352c829eeb31fe8f5e8291e6bae31a8e762771f7e53",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT ?; DROP TABLE jobs"
+    },
+    {
+      "path": "crates/job-store/src/database.rs",
+      "kind": "inline-sql",
+      "sha256": "76a73b08028dc27847ff25d9af4902f97b6fc51c7a673bb9568152dffe97f4e8",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT ?0"
+    },
+    {
+      "path": "crates/job-store/src/database.rs",
+      "kind": "inline-sql",
+      "sha256": "799a4d00c4548813a138214ab607a4cfa209e6d8be56629dcbb3e00937ff4604",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT * FROM jobs WHERE tenant=? AND available_at<=?"
+    },
+    {
+      "path": "crates/job-store/src/database.rs",
+      "kind": "inline-sql",
+      "sha256": "8387ecebe6041efd648a03030036d6c69adaf09d5fe37899c0c935a6958c5f10",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT '? FROM jobs WHERE id=?"
+    },
+    {
+      "path": "crates/job-store/src/database.rs",
+      "kind": "inline-sql",
+      "sha256": "88744a9556da3d55fe2b74966e392f731f0653cf8f31a15e79429ddaa53408f8",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT '?1',\\\"?2\\\",tenant FROM jobs -- ?3\\nWHERE tenant=?1 AND key=?2 /* ?4 */ OR owner=?1"
+    },
+    {
+      "path": "crates/job-store/src/database.rs",
+      "kind": "inline-sql",
+      "sha256": "9ed976ebb30dddb152c5d6da74702b691820bcda6df45782db537ac1c7a29ac0",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT '金额 ''?1''', \"中文\"\"?2\" FROM t WHERE tenant=$1"
+    },
+    {
+      "path": "crates/job-store/src/database.rs",
+      "kind": "inline-sql",
+      "sha256": "ccd2bea90fd7ce9197d23e989c49a86d421d85de44b569ddfda93738170b595e",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT * FROM jobs WHERE tenant=$1 AND available_at<=$2"
+    },
+    {
+      "path": "crates/job-store/src/database.rs",
+      "kind": "inline-sql",
+      "sha256": "d11f3bd302debdd5bdc48ad65d2878a5d00a31283dda826443bb9e604bb4685d",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT \\\"? FROM jobs WHERE id=?"
+    },
+    {
+      "path": "crates/job-store/src/database.rs",
+      "kind": "inline-sql",
+      "sha256": "e004ebd5b5532a4b85984a62f8ad48a81aa3460c1ca07701f386135d72cdecf5",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT 1"
+    },
+    {
+      "path": "crates/job-store/src/database.rs",
+      "kind": "inline-sql",
+      "sha256": "e98d2cac6dd37372afef12665b7de5e1cfadeff31ffe57a8616c986dac089d9a",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT '?1',\\\"?2\\\",tenant FROM jobs -- ?3\\nWHERE tenant=$1 AND key=$2 /* ?4 */ OR owner=$1"
+    },
+    {
+      "path": "crates/job-store/src/database.rs",
+      "kind": "inline-sql",
+      "sha256": "f6be5df64c7c4a015feb0748e320ebd2777c73351310597c7feea3bfaa2a5a7e",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT ?1,?3"
+    },
+    {
+      "path": "crates/job-store/src/database.rs",
+      "kind": "inline-sql",
+      "sha256": "f89b856a136a195a3540c238107a80314d2dedbf622344af994dcdc9205586ba",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT '?1',\\\"?2\\\",tenant FROM jobs -- ?3\\nWHERE tenant=? AND key=? /* ?4 */ OR owner=?"
+    },
+    {
+      "path": "crates/job-store/src/database.rs",
+      "kind": "inline-sql",
+      "sha256": "f9c31791cbd6170729b6ebcd2af25cf6de7f9412f54b7ac940c5d6cb205d0e5a",
+      "count": 1,
+      "category": "adapter_test_fixture",
+      "rust_literal": "SELECT ? -- 中文 ?2"
+    },
+    {
+      "path": "crates/job-store/src/store/documents.rs",
+      "kind": "inline-sql",
+      "sha256": "a79d2a3e1ded38806f9f716d33da371facfc057103a60e53d182b008243b7b28",
+      "count": 1,
+      "category": "portability_fix",
+      "rust_literal": "SELECT request_hash,job_id FROM dedupe WHERE tenant=?1 AND \\\"key\\\"=?2 AND expires_at>?3"
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "2caa725f2b007de784676c6f0eee0855f8fecaa079bbdd7d0ac3bd4cad9a956a",
+      "count": 1,
+      "category": "portability_fix",
+      "rust_literal": "SELECT\n        EXISTS(SELECT 1 FROM llm_jobs j WHERE j.charged<>(SELECT coalesce(sum(charged),0) FROM llm_calls c WHERE c.job_id=j.job_id)\n          OR j.network_seen<>CASE WHEN EXISTS(SELECT 1 FROM llm_calls c WHERE c.job_id=j.job_id AND c.sent_at IS NOT NULL) THEN 1 ELSE 0 END\n          OR (j.charged>j.token_limit AND j.preview_only=0)\n          OR (j.preview_only=0 AND EXISTS(SELECT 1 FROM llm_calls c WHERE c.job_id=j.job_id AND c.state='settled' AND c.charged>c.reserved)))\n        OR EXISTS(SELECT 1 FROM llm_days d WHERE d.charged<(SELECT coalesce(sum(charged),0) FROM llm_calls c WHERE c.tenant=d.tenant AND c.day=d.day)\n          OR (d.charged>d.token_limit AND d.over_budget=0))\n        OR EXISTS(SELECT 1 FROM llm_calls c JOIN attempts a ON a.job_id=c.job_id AND a.attempt=c.job_attempt WHERE c.owner<>a.owner OR c.lease_token<>a.token)\n        OR EXISTS(SELECT 1 FROM llm_calls c JOIN jobs j ON j.id=c.job_id WHERE c.state IN ('reserved','sent') AND (j.state<>'running' OR j.lease_token IS NULL OR j.lease_token<>c.lease_token OR j.owner IS NULL OR j.owner<>c.owner))"
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "6b024f2a3115d8e41d94062fb515c05125ec6eb06829e087c61158c3865c5d94",
+      "count": 1,
+      "category": "portability_fix",
+      "rust_literal": "INSERT INTO dedupe(tenant,\\\"key\\\",request_hash,job_id,expires_at) VALUES(?1,?2,?3,?4,?5)"
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "79f2b53681d43bb363ce2c7e627c358a7c1a9d8c965932d000e0e6187ca20563",
+      "count": 1,
+      "category": "portability_fix",
+      "rust_literal": "DELETE FROM dedupe WHERE tenant=?1 AND \\\"key\\\"=?2"
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "a79d2a3e1ded38806f9f716d33da371facfc057103a60e53d182b008243b7b28",
+      "count": 1,
+      "category": "portability_fix",
+      "rust_literal": "SELECT request_hash,job_id FROM dedupe WHERE tenant=?1 AND \\\"key\\\"=?2 AND expires_at>?3"
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "2f327de109b64e3d057d8c7aa291f80870c4e585034202362249a81a1564943c",
+      "count": 1,
+      "category": "portability_fix",
+      "rust_literal": "SELECT state,operation,created_at,updated_at,attempt,stage,error_code,CASE WHEN ?3=1 THEN result ELSE NULL END,result_expires_at FROM jobs WHERE tenant=?1 AND id=?2"
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "6992b331f9a25813c43fc6beeeeba8aaaebb222f523e645dc7f6cf0b3688c688",
+      "count": 1,
+      "category": "portability_fix",
+      "rust_literal": "SELECT tenant,id,attempt FROM jobs WHERE state='running' AND (lease_until<=?1 OR (?2=1 AND owner<>?3))"
+    },
+    {
+      "path": "crates/lomcp-installer/src/unix.rs",
+      "kind": "inline-sql",
+      "sha256": "da25480fb483e6ce3d30f1a179c3c07e9f3b045425b0ac54acc6758a97e2db62",
+      "count": 2,
+      "category": "portability_fix",
+      "rust_literal": "rollback"
+    },
+    {
+      "path": "crates/lomcp-runtime/src/suggestions/tests.rs",
+      "kind": "inline-sql",
+      "sha256": "79663c1d3b43ceaf9ee728e501c64b57ae2e4d6cb36ff5c65eddcda1de27342f",
+      "count": 2,
+      "category": "portability_fix",
+      "rust_literal": "COMMIT"
+    }
+  ]
+}

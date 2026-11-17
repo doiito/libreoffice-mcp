@@ -1,0 +1,32 @@
+[package]
+name = "lomcp-runtime"
+description = "Supervised native document workers and durable service runtime"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+docx-template.workspace = true
+lomcp-workspace.workspace = true
+lomcp-job-store.workspace = true
+lomcp-suggest.workspace = true
+lomcp-config.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+rustix.workspace = true
+
+[build-dependencies]
+sha2.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }
+rusqlite.workspace = true
+tempfile.workspace = true
+zip.workspace = true
+
+[lints]
+workspace = true

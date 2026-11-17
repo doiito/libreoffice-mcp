@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "single_run",
+      "outcome": "success",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "successful_adversarial_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "split_braces",
+      "outcome": "success",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "successful_adversarial_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "prefix_suffix",
+      "outcome": "success",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "successful_adversarial_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "rsid_runs",
+      "outcome": "success",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "successful_adversarial_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "cjk_dot",
+      "outcome": "success",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "successful_adversarial_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "bidi",
+      "outcome": "success",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "successful_adversarial_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "adjacent",
+      "outcome": "success",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "successful_adversarial_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "same_run_twice",
+      "outcome": "success",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "successful_adversarial_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "empty_intermediate_run",
+      "outcome": "success",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "successful_adversarial_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "split_entities",
+      "outcome": "success",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "successful_adversarial_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "table_nested",
+      "outcome": "success",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "successful_adversarial_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "whole_hyperlink",
+      "outcome": "success",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "successful_adversarial_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "proof_outside",
+      "outcome": "success",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "successful_adversarial_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "bookmark_outside",
+      "outcome": "success",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "successful_adversarial_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "comment_outside",
+      "outcome": "success",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "successful_adversarial_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "cross_hyperlink",
+      "outcome": "defect",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "structural_refusal_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "distinct_hyperlinks",
+      "outcome": "defect",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "structural_refusal_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "revision_insert",
+      "outcome": "defect",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "structural_refusal_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "revision_delete",
+      "outcome": "defect",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "structural_refusal_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "sdt_rich_text",
+      "outcome": "defect",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "structural_refusal_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "nested_sdt",
+      "outcome": "defect",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "structural_refusal_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "sdt_binding",
+      "outcome": "defect",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "structural_refusal_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "omml",
+      "outcome": "defect",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "structural_refusal_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "alternate",
+      "outcome": "defect",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "structural_refusal_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "proof_interleaved",
+      "outcome": "defect",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "structural_refusal_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "bookmark_interleaved",
+      "outcome": "defect",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "structural_refusal_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "comment_interleaved",
+      "outcome": "defect",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "structural_refusal_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "break_interleaved",
+      "outcome": "defect",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "structural_refusal_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "tab_interleaved",
+      "outcome": "defect",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "structural_refusal_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "loop",
+      "outcome": "defect",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "structural_refusal_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "unclosed",
+      "outcome": "defect",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "structural_refusal_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "cross_paragraph",
+      "outcome": "defect",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "structural_refusal_cases",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "invalid_name",
+      "outcome": "defect",
+      "source": "crates/docx-template/tests/text_engine.rs",
+      "test": "structural_refusal_cases",
+      "provenance": "synthetic"
+    }
+  ]
+}

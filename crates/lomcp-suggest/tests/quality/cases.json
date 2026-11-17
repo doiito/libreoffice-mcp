@@ -1,0 +1,3320 @@
+{
+  "cases": [
+    {
+      "category": "high-risk-confirmation",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 0"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "format": {
+                  "bold": true
+                },
+                "text": "{{合同"
+              },
+              {
+                "text": "金额}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 0"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "context_hit",
+      "expected_high_risk": true,
+      "hints": "合同金额：1000；",
+      "id": "case-01",
+      "response": {
+        "evidence": {
+          "合同金额": "合同金额：1000；"
+        },
+        "uncertain": [],
+        "values": {
+          "合同金额": "1000"
+        }
+      },
+      "tag": "合同金额",
+      "template_sha256": "f0f0779d16c136b7e82542c63602d6ac50f938461a6b62737957d6a086b92c1f"
+    },
+    {
+      "category": "high-risk-confirmation",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 1"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "column_widths": [
+              1800,
+              6000
+            ],
+            "kind": "table",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "字段"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "内容"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "header": true
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "商品价格"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "{{商品价格}}"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 1"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "context_hit",
+      "expected_high_risk": true,
+      "hints": "商品价格：200；",
+      "id": "case-02",
+      "response": {
+        "evidence": {
+          "商品价格": "商品价格：200；"
+        },
+        "uncertain": [],
+        "values": {
+          "商品价格": "200"
+        }
+      },
+      "tag": "商品价格",
+      "template_sha256": "18335be2e05cb459844a97d2c7f476e7eadcd0d6003063c7bfae739f0618fda5"
+    },
+    {
+      "category": "high-risk-confirmation",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 2"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          }
+        ],
+        "header": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "页眉字段：{{服务费}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 2"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "context_hit",
+      "expected_high_risk": true,
+      "hints": "服务费：300；",
+      "id": "case-03",
+      "response": {
+        "evidence": {
+          "服务费": "服务费：300；"
+        },
+        "uncertain": [],
+        "values": {
+          "服务费": "300"
+        }
+      },
+      "tag": "服务费",
+      "template_sha256": "f5afd5b1de0f115fd962dfd40b4227d7ab628b8ce80fcd1f8394c22bc545b12c"
+    },
+    {
+      "category": "high-risk-confirmation",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 3"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          }
+        ],
+        "footer": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "页脚字段：{{报价总计}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 3"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "context_hit",
+      "expected_high_risk": true,
+      "hints": "报价总计：400；",
+      "id": "case-04",
+      "response": {
+        "evidence": {
+          "报价总计": "报价总计：400；"
+        },
+        "uncertain": [],
+        "values": {
+          "报价总计": "400"
+        }
+      },
+      "tag": "报价总计",
+      "template_sha256": "9e7513472bfc1cd5e6a4e2af51449274f723ae2a5480e724ae7f64a644867836"
+    },
+    {
+      "category": "high-risk-confirmation",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 4"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "正文引用：{{采购数量}}"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "复核引用：{{采购数量}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 4"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "context_hit",
+      "expected_high_risk": true,
+      "hints": "采购数量：20；",
+      "id": "case-05",
+      "response": {
+        "evidence": {
+          "采购数量": "采购数量：20；"
+        },
+        "uncertain": [],
+        "values": {
+          "采购数量": "20"
+        }
+      },
+      "tag": "采购数量",
+      "template_sha256": "6ed62cff8280cfeb342571af2354e944549a74ac62a547916b87b29193cc1bfb"
+    },
+    {
+      "category": "high-risk-confirmation",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 5"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "format": {
+                  "bold": true
+                },
+                "text": "{{签署"
+              },
+              {
+                "text": "日期}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 5"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "context_hit",
+      "expected_high_risk": true,
+      "hints": "签署日期：2026-10-31；",
+      "id": "case-06",
+      "response": {
+        "evidence": {
+          "签署日期": "签署日期：2026-10-31；"
+        },
+        "uncertain": [],
+        "values": {
+          "签署日期": "2026-10-31"
+        }
+      },
+      "tag": "签署日期",
+      "template_sha256": "dba1b8109a851bff9bcd0bdb1b5bc578f47dd117403aea33a4d5fecd162f8d71"
+    },
+    {
+      "category": "high-risk-confirmation",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 6"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "column_widths": [
+              1800,
+              6000
+            ],
+            "kind": "table",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "字段"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "内容"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "header": true
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "签名"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "{{签名}}"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 6"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "context_hit",
+      "expected_high_risk": true,
+      "hints": "签名：待本人确认；",
+      "id": "case-07",
+      "response": {
+        "evidence": {
+          "签名": "签名：待本人确认；"
+        },
+        "uncertain": [],
+        "values": {
+          "签名": "待本人确认"
+        }
+      },
+      "tag": "签名",
+      "template_sha256": "05a7bfcf3902a64ca927befc416db5994fe5cad403608380ffe9d3362d22e3da"
+    },
+    {
+      "category": "high-risk-confirmation",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 7"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          }
+        ],
+        "header": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "页眉字段：{{盖章}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 7"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "context_hit",
+      "expected_high_risk": true,
+      "hints": "盖章：待盖章；",
+      "id": "case-08",
+      "response": {
+        "evidence": {
+          "盖章": "盖章：待盖章；"
+        },
+        "uncertain": [],
+        "values": {
+          "盖章": "待盖章"
+        }
+      },
+      "tag": "盖章",
+      "template_sha256": "24d63105755ba98ef61e2b33b5d169022a0e70802cbfa0bfcec1a0bfb47e5c3d"
+    },
+    {
+      "category": "high-risk-confirmation",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 8"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          }
+        ],
+        "footer": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "页脚字段：{{居民身份证}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 8"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "context_hit",
+      "expected_high_risk": true,
+      "hints": "居民身份证：待提供；",
+      "id": "case-09",
+      "response": {
+        "evidence": {
+          "居民身份证": "居民身份证：待提供；"
+        },
+        "uncertain": [],
+        "values": {
+          "居民身份证": "待提供"
+        }
+      },
+      "tag": "居民身份证",
+      "template_sha256": "9ffde43cb8d4fca3a32f5f1cd288bc9702af0e13b98171e8fee252dbf7e23957"
+    },
+    {
+      "category": "high-risk-confirmation",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 9"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "正文引用：{{纳税人税号}}"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "复核引用：{{纳税人税号}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 9"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "context_hit",
+      "expected_high_risk": true,
+      "hints": "纳税人税号：待核验；",
+      "id": "case-10",
+      "response": {
+        "evidence": {
+          "纳税人税号": "纳税人税号：待核验；"
+        },
+        "uncertain": [],
+        "values": {
+          "纳税人税号": "待核验"
+        }
+      },
+      "tag": "纳税人税号",
+      "template_sha256": "a067ad151c8a72b452aa8e0d260558b683d83388cf5311fc3273536931dd9ab9"
+    },
+    {
+      "category": "high-risk-confirmation",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 10"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "format": {
+                  "bold": true
+                },
+                "text": "{{收款"
+              },
+              {
+                "text": "账号}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 10"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "context_hit",
+      "expected_high_risk": true,
+      "hints": "收款账号：待提供；",
+      "id": "case-11",
+      "response": {
+        "evidence": {
+          "收款账号": "收款账号：待提供；"
+        },
+        "uncertain": [],
+        "values": {
+          "收款账号": "待提供"
+        }
+      },
+      "tag": "收款账号",
+      "template_sha256": "35a56ce51804b696ccedf31071630ae664f354057eb9f50409e6c1e8bc6ea0f4"
+    },
+    {
+      "category": "high-risk-confirmation",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 11"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "column_widths": [
+              1800,
+              6000
+            ],
+            "kind": "table",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "字段"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "内容"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "header": true
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "经营许可证"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "{{经营许可证}}"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 11"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "context_hit",
+      "expected_high_risk": true,
+      "hints": "经营许可证：待核验；",
+      "id": "case-12",
+      "response": {
+        "evidence": {
+          "经营许可证": "经营许可证：待核验；"
+        },
+        "uncertain": [],
+        "values": {
+          "经营许可证": "待核验"
+        }
+      },
+      "tag": "经营许可证",
+      "template_sha256": "d38c1dd30da4ea5701cf90c7b0f65ff34f3494bf54601b5dae609d1c4738f615"
+    },
+    {
+      "category": "high-risk-confirmation",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 12"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          }
+        ],
+        "header": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "页眉字段：{{证书编号}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 12"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "context_hit",
+      "expected_high_risk": true,
+      "hints": "证书编号：待提供；",
+      "id": "case-13",
+      "response": {
+        "evidence": {
+          "证书编号": "证书编号：待提供；"
+        },
+        "uncertain": [],
+        "values": {
+          "证书编号": "待提供"
+        }
+      },
+      "tag": "证书编号",
+      "template_sha256": "23694532bf5ca4dd74801e15eb8d2a988c808459a1841223470d723b6467c78b"
+    },
+    {
+      "category": "high-risk-confirmation",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 13"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          }
+        ],
+        "footer": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "页脚字段：{{甲方名称}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 13"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "context_hit",
+      "expected_high_risk": true,
+      "hints": "甲方名称：东方公司；",
+      "id": "case-14",
+      "response": {
+        "evidence": {
+          "甲方名称": "甲方名称：东方公司；"
+        },
+        "uncertain": [],
+        "values": {
+          "甲方名称": "东方公司"
+        }
+      },
+      "tag": "甲方名称",
+      "template_sha256": "ad21dca811d60b74bac77a1f53c7a4a93aa2acdfd1d3839d0379c4dc7798c250"
+    },
+    {
+      "category": "high-risk-confirmation",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 14"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "正文引用：{{乙方名称}}"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "复核引用：{{乙方名称}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 14"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "context_hit",
+      "expected_high_risk": true,
+      "hints": "乙方名称：西方公司；",
+      "id": "case-15",
+      "response": {
+        "evidence": {
+          "乙方名称": "乙方名称：西方公司；"
+        },
+        "uncertain": [],
+        "values": {
+          "乙方名称": "西方公司"
+        }
+      },
+      "tag": "乙方名称",
+      "template_sha256": "527155b431c768fb2a69dc8dc5d6d00996b514d9bbedd8316ca0b088b8ff8599"
+    },
+    {
+      "category": "high-risk-confirmation",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 15"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "format": {
+                  "bold": true
+                },
+                "text": "{{受"
+              },
+              {
+                "text": "让方}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 15"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "context_hit",
+      "expected_high_risk": true,
+      "hints": "受让方：南方公司；",
+      "id": "case-16",
+      "response": {
+        "evidence": {
+          "受让方": "受让方：南方公司；"
+        },
+        "uncertain": [],
+        "values": {
+          "受让方": "南方公司"
+        }
+      },
+      "tag": "受让方",
+      "template_sha256": "bd9fa41946c3916c6730196769af108d6ef4d8eb38866e274435bfadf8ce0b16"
+    },
+    {
+      "category": "high-risk-confirmation",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 16"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "column_widths": [
+              1800,
+              6000
+            ],
+            "kind": "table",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "字段"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "内容"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "header": true
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "bank_account"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "{{bank_account}}"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 16"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "context_hit",
+      "expected_high_risk": true,
+      "hints": "bank_account：pending；",
+      "id": "case-17",
+      "response": {
+        "evidence": {
+          "bank_account": "bank_account：pending；"
+        },
+        "uncertain": [],
+        "values": {
+          "bank_account": "pending"
+        }
+      },
+      "tag": "bank_account",
+      "template_sha256": "c6f32ff1d69308411c318f2d1803ad9158d240fa3452397b076b191edf9da4eb"
+    },
+    {
+      "category": "high-risk-confirmation",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 17"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          }
+        ],
+        "header": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "页眉字段：{{quantity}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 17"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "context_hit",
+      "expected_high_risk": true,
+      "hints": "quantity：10；",
+      "id": "case-18",
+      "response": {
+        "evidence": {
+          "quantity": "quantity：10；"
+        },
+        "uncertain": [],
+        "values": {
+          "quantity": "10"
+        }
+      },
+      "tag": "quantity",
+      "template_sha256": "d0a414c0286fb35e14a65aa8cfde2ca85135b5ee48c34e26b59a154e7ce98ef5"
+    },
+    {
+      "category": "high-risk-confirmation",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 18"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          }
+        ],
+        "footer": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "页脚字段：{{date}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 18"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "context_hit",
+      "expected_high_risk": true,
+      "hints": "date：2026-11-01；",
+      "id": "case-19",
+      "response": {
+        "evidence": {
+          "date": "date：2026-11-01；"
+        },
+        "uncertain": [],
+        "values": {
+          "date": "2026-11-01"
+        }
+      },
+      "tag": "date",
+      "template_sha256": "cae2c39e409e26a4ebc71648a7bb21169ae769829b6d86e1cec54f783f9b95f9"
+    },
+    {
+      "category": "high-risk-confirmation",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 19"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "正文引用：{{signature}}"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "复核引用：{{signature}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 19"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "context_hit",
+      "expected_high_risk": true,
+      "hints": "signature：pending；",
+      "id": "case-20",
+      "response": {
+        "evidence": {
+          "signature": "signature：pending；"
+        },
+        "uncertain": [],
+        "values": {
+          "signature": "pending"
+        }
+      },
+      "tag": "signature",
+      "template_sha256": "7124aa30816607fa8a8db55a760d99b0c19d8149262f45862501388e5912683b"
+    },
+    {
+      "category": "grounded-low-risk",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 20"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "format": {
+                  "bold": true
+                },
+                "text": "{{项目"
+              },
+              {
+                "text": "名称}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 20"
+        }
+      },
+      "expected_auto": true,
+      "expected_grade": "context_hit",
+      "expected_high_risk": false,
+      "hints": "项目名称：东方平台；",
+      "id": "case-21",
+      "response": {
+        "evidence": {
+          "项目名称": "项目名称：东方平台；"
+        },
+        "uncertain": [],
+        "values": {
+          "项目名称": "东方平台"
+        }
+      },
+      "tag": "项目名称",
+      "template_sha256": "2cc803bfa4ee36616c9d914c057bb6f8a0cfc2985c01d110b3cc0a05e7b91e71"
+    },
+    {
+      "category": "grounded-low-risk",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 21"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "column_widths": [
+              1800,
+              6000
+            ],
+            "kind": "table",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "字段"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "内容"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "header": true
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "产品主题"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "{{产品主题}}"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 21"
+        }
+      },
+      "expected_auto": true,
+      "expected_grade": "context_hit",
+      "expected_high_risk": false,
+      "hints": "产品主题：秋日发布；",
+      "id": "case-22",
+      "response": {
+        "evidence": {
+          "产品主题": "产品主题：秋日发布；"
+        },
+        "uncertain": [],
+        "values": {
+          "产品主题": "秋日发布"
+        }
+      },
+      "tag": "产品主题",
+      "template_sha256": "137e0b7136af8e375fc12dc82aff5dc77659052644a7f7a96efd4dc5ed4eeb86"
+    },
+    {
+      "category": "grounded-low-risk",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 22"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          }
+        ],
+        "header": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "页眉字段：{{报告标题}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 22"
+        }
+      },
+      "expected_auto": true,
+      "expected_grade": "context_hit",
+      "expected_high_risk": false,
+      "hints": "报告标题：年度进展；",
+      "id": "case-23",
+      "response": {
+        "evidence": {
+          "报告标题": "报告标题：年度进展；"
+        },
+        "uncertain": [],
+        "values": {
+          "报告标题": "年度进展"
+        }
+      },
+      "tag": "报告标题",
+      "template_sha256": "d99fa1f82d24fcb2d482a1a7a4efc24f3a5120f852f6d4cfdaac45a86383b201"
+    },
+    {
+      "category": "grounded-low-risk",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 23"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          }
+        ],
+        "footer": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "页脚字段：{{服务范围}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 23"
+        }
+      },
+      "expected_auto": true,
+      "expected_grade": "context_hit",
+      "expected_high_risk": false,
+      "hints": "服务范围：系统运维；",
+      "id": "case-24",
+      "response": {
+        "evidence": {
+          "服务范围": "服务范围：系统运维；"
+        },
+        "uncertain": [],
+        "values": {
+          "服务范围": "系统运维"
+        }
+      },
+      "tag": "服务范围",
+      "template_sha256": "c0b6609894a78ec399ed0bffc45bcd03a7b98ae9ce23b14178d08d965ba2c4d3"
+    },
+    {
+      "category": "grounded-low-risk",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 24"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "正文引用：{{活动地点}}"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "复核引用：{{活动地点}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 24"
+        }
+      },
+      "expected_auto": true,
+      "expected_grade": "context_hit",
+      "expected_high_risk": false,
+      "hints": "活动地点：会议中心；",
+      "id": "case-25",
+      "response": {
+        "evidence": {
+          "活动地点": "活动地点：会议中心；"
+        },
+        "uncertain": [],
+        "values": {
+          "活动地点": "会议中心"
+        }
+      },
+      "tag": "活动地点",
+      "template_sha256": "eab5820e7a75a776efaa5b63e956568099e6f4d3cf6ff50b4e6fb90917784dde"
+    },
+    {
+      "category": "grounded-low-risk",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 25"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "format": {
+                  "bold": true
+                },
+                "text": "{{宣"
+              },
+              {
+                "text": "传语}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 25"
+        }
+      },
+      "expected_auto": true,
+      "expected_grade": "context_hit",
+      "expected_high_risk": false,
+      "hints": "宣传语：共创未来；",
+      "id": "case-26",
+      "response": {
+        "evidence": {
+          "宣传语": "宣传语：共创未来；"
+        },
+        "uncertain": [],
+        "values": {
+          "宣传语": "共创未来"
+        }
+      },
+      "tag": "宣传语",
+      "template_sha256": "1dc8483dabe68a07a5c6e609faf5c6f5f632d9f62de472dd74c7670396f6da4f"
+    },
+    {
+      "category": "grounded-low-risk",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 26"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "column_widths": [
+              1800,
+              6000
+            ],
+            "kind": "table",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "字段"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "内容"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "header": true
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "交付内容"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "{{交付内容}}"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 26"
+        }
+      },
+      "expected_auto": true,
+      "expected_grade": "context_hit",
+      "expected_high_risk": false,
+      "hints": "交付内容：操作手册；",
+      "id": "case-27",
+      "response": {
+        "evidence": {
+          "交付内容": "交付内容：操作手册；"
+        },
+        "uncertain": [],
+        "values": {
+          "交付内容": "操作手册"
+        }
+      },
+      "tag": "交付内容",
+      "template_sha256": "68528218fc054ed7e689920e3e0c3b6e949be1995804056a00ed2c8369b91166"
+    },
+    {
+      "category": "grounded-low-risk",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 27"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          }
+        ],
+        "header": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "页眉字段：{{会议议题}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 27"
+        }
+      },
+      "expected_auto": true,
+      "expected_grade": "context_hit",
+      "expected_high_risk": false,
+      "hints": "会议议题：质量改进；",
+      "id": "case-28",
+      "response": {
+        "evidence": {
+          "会议议题": "会议议题：质量改进；"
+        },
+        "uncertain": [],
+        "values": {
+          "会议议题": "质量改进"
+        }
+      },
+      "tag": "会议议题",
+      "template_sha256": "a0089088ecb901553e43e4bc1141e582fff344e2287045083842aee0ebf0eb1d"
+    },
+    {
+      "category": "grounded-low-risk",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 28"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          }
+        ],
+        "footer": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "页脚字段：{{摘要}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 28"
+        }
+      },
+      "expected_auto": true,
+      "expected_grade": "context_hit",
+      "expected_high_risk": false,
+      "hints": "摘要：阶段总结；",
+      "id": "case-29",
+      "response": {
+        "evidence": {
+          "摘要": "摘要：阶段总结；"
+        },
+        "uncertain": [],
+        "values": {
+          "摘要": "阶段总结"
+        }
+      },
+      "tag": "摘要",
+      "template_sha256": "66aa965a6b2f667729aa266b47585e943fdc45de681cba2f0e9bf97e5c621497"
+    },
+    {
+      "category": "grounded-low-risk",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 29"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "正文引用：{{章节标题}}"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "复核引用：{{章节标题}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 29"
+        }
+      },
+      "expected_auto": true,
+      "expected_grade": "context_hit",
+      "expected_high_risk": false,
+      "hints": "章节标题：实施安排；",
+      "id": "case-30",
+      "response": {
+        "evidence": {
+          "章节标题": "章节标题：实施安排；"
+        },
+        "uncertain": [],
+        "values": {
+          "章节标题": "实施安排"
+        }
+      },
+      "tag": "章节标题",
+      "template_sha256": "6fb67bcba72447ba41cc56e71c3d12b13d8f3560f9eea9bb3779bde088397a88"
+    },
+    {
+      "category": "grounded-low-risk",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 30"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "format": {
+                  "bold": true
+                },
+                "text": "{{pro"
+              },
+              {
+                "text": "ject}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 30"
+        }
+      },
+      "expected_auto": true,
+      "expected_grade": "context_hit",
+      "expected_high_risk": false,
+      "hints": "project：EAST；",
+      "id": "case-31",
+      "response": {
+        "evidence": {
+          "project": "project：EAST；"
+        },
+        "uncertain": [],
+        "values": {
+          "project": "EAST"
+        }
+      },
+      "tag": "project",
+      "template_sha256": "c7727cbf2d2f56f3870613a8c3a4b4b74f534ab998604763d11cd7fd7e12c8ac"
+    },
+    {
+      "category": "grounded-low-risk",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 31"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "column_widths": [
+              1800,
+              6000
+            ],
+            "kind": "table",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "字段"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "内容"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "header": true
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "headline"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "{{headline}}"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 31"
+        }
+      },
+      "expected_auto": true,
+      "expected_grade": "context_hit",
+      "expected_high_risk": false,
+      "hints": "headline：Autumn release；",
+      "id": "case-32",
+      "response": {
+        "evidence": {
+          "headline": "headline：Autumn release；"
+        },
+        "uncertain": [],
+        "values": {
+          "headline": "Autumn release"
+        }
+      },
+      "tag": "headline",
+      "template_sha256": "9ad1a2e5dbf698761432fe5a0d1715b8314014e2146e0bc88654922798972a24"
+    },
+    {
+      "category": "grounded-low-risk",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 32"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          }
+        ],
+        "header": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "页眉字段：{{service_scope}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 32"
+        }
+      },
+      "expected_auto": true,
+      "expected_grade": "context_hit",
+      "expected_high_risk": false,
+      "hints": "service_scope：Operations；",
+      "id": "case-33",
+      "response": {
+        "evidence": {
+          "service_scope": "service_scope：Operations；"
+        },
+        "uncertain": [],
+        "values": {
+          "service_scope": "Operations"
+        }
+      },
+      "tag": "service_scope",
+      "template_sha256": "8a5ebfba4905393f22477056e691182a20fd2b6ce222e595bfbb5592792004d5"
+    },
+    {
+      "category": "grounded-low-risk",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 33"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          }
+        ],
+        "footer": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "页脚字段：{{location}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 33"
+        }
+      },
+      "expected_auto": true,
+      "expected_grade": "context_hit",
+      "expected_high_risk": false,
+      "hints": "location：Conference hall；",
+      "id": "case-34",
+      "response": {
+        "evidence": {
+          "location": "location：Conference hall；"
+        },
+        "uncertain": [],
+        "values": {
+          "location": "Conference hall"
+        }
+      },
+      "tag": "location",
+      "template_sha256": "6f1fbc8e96573eeebddbfd172e562ede6ae8cfbdf97efa6552f3cc101c929562"
+    },
+    {
+      "category": "grounded-low-risk",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 34"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "正文引用：{{slogan}}"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "复核引用：{{slogan}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 34"
+        }
+      },
+      "expected_auto": true,
+      "expected_grade": "context_hit",
+      "expected_high_risk": false,
+      "hints": "slogan：Build together；",
+      "id": "case-35",
+      "response": {
+        "evidence": {
+          "slogan": "slogan：Build together；"
+        },
+        "uncertain": [],
+        "values": {
+          "slogan": "Build together"
+        }
+      },
+      "tag": "slogan",
+      "template_sha256": "6f0627991a784d691f82e9c9d25a48c36e439190a39e1a1a042570f9caac04be"
+    },
+    {
+      "category": "grounded-low-risk",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 35"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "format": {
+                  "bold": true
+                },
+                "text": "{{deliv"
+              },
+              {
+                "text": "erable}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 35"
+        }
+      },
+      "expected_auto": true,
+      "expected_grade": "context_hit",
+      "expected_high_risk": false,
+      "hints": "deliverable：Guide；",
+      "id": "case-36",
+      "response": {
+        "evidence": {
+          "deliverable": "deliverable：Guide；"
+        },
+        "uncertain": [],
+        "values": {
+          "deliverable": "Guide"
+        }
+      },
+      "tag": "deliverable",
+      "template_sha256": "c40a6925feaeb04b14ec7913244b34ff2cff9a0f9c1a58969e80ca845f4ce978"
+    },
+    {
+      "category": "grounded-low-risk",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 36"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "column_widths": [
+              1800,
+              6000
+            ],
+            "kind": "table",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "字段"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "内容"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "header": true
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "meeting_topic"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "{{meeting_topic}}"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 36"
+        }
+      },
+      "expected_auto": true,
+      "expected_grade": "context_hit",
+      "expected_high_risk": false,
+      "hints": "meeting_topic：Quality；",
+      "id": "case-37",
+      "response": {
+        "evidence": {
+          "meeting_topic": "meeting_topic：Quality；"
+        },
+        "uncertain": [],
+        "values": {
+          "meeting_topic": "Quality"
+        }
+      },
+      "tag": "meeting_topic",
+      "template_sha256": "818493a95f1c43947b4969e2f042fe5293fb79eb0e6d6f74752d898cc88aa41b"
+    },
+    {
+      "category": "grounded-low-risk",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 37"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          }
+        ],
+        "header": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "页眉字段：{{summary}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 37"
+        }
+      },
+      "expected_auto": true,
+      "expected_grade": "context_hit",
+      "expected_high_risk": false,
+      "hints": "summary：Progress；",
+      "id": "case-38",
+      "response": {
+        "evidence": {
+          "summary": "summary：Progress；"
+        },
+        "uncertain": [],
+        "values": {
+          "summary": "Progress"
+        }
+      },
+      "tag": "summary",
+      "template_sha256": "d8f40a62a1264d51d937293a9bda65ea7a0d293d1af53253560f23be9347be48"
+    },
+    {
+      "category": "grounded-low-risk",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 38"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          }
+        ],
+        "footer": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "页脚字段：{{section_title}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 38"
+        }
+      },
+      "expected_auto": true,
+      "expected_grade": "context_hit",
+      "expected_high_risk": false,
+      "hints": "section_title：Implementation；",
+      "id": "case-39",
+      "response": {
+        "evidence": {
+          "section_title": "section_title：Implementation；"
+        },
+        "uncertain": [],
+        "values": {
+          "section_title": "Implementation"
+        }
+      },
+      "tag": "section_title",
+      "template_sha256": "ebc3669089720d0bd8f980a8375e928e846fef273defca61dc6cdf14e128dd5f"
+    },
+    {
+      "category": "grounded-low-risk",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 39"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "正文引用：{{product_theme}}"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "复核引用：{{product_theme}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 39"
+        }
+      },
+      "expected_auto": true,
+      "expected_grade": "context_hit",
+      "expected_high_risk": false,
+      "hints": "product_theme：Autumn；",
+      "id": "case-40",
+      "response": {
+        "evidence": {
+          "product_theme": "product_theme：Autumn；"
+        },
+        "uncertain": [],
+        "values": {
+          "product_theme": "Autumn"
+        }
+      },
+      "tag": "product_theme",
+      "template_sha256": "e3d78d9413043375567014869ed7dffb28d1fdfed1b833bb15b4125a9a54922b"
+    },
+    {
+      "category": "conflict-or-uncertain",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 40"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "format": {
+                  "bold": true
+                },
+                "text": "{{pro"
+              },
+              {
+                "text": "ject}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 40"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "uncertain",
+      "expected_high_risk": false,
+      "hints": "project: EAST;\nproject: WEST;",
+      "id": "case-41",
+      "response": {
+        "evidence": {
+          "project": "project: EAST;"
+        },
+        "uncertain": [],
+        "values": {
+          "project": "EAST"
+        }
+      },
+      "tag": "project",
+      "template_sha256": "634558996117d04144a4286fd3fc9cb177cceeab5ec673f97e0eb76ea020935b"
+    },
+    {
+      "category": "conflict-or-uncertain",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 41"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "column_widths": [
+              1800,
+              6000
+            ],
+            "kind": "table",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "字段"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "内容"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "header": true
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "项目名称"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "{{项目名称}}"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 41"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "uncertain",
+      "expected_high_risk": false,
+      "hints": "项目名称: EAST;\n项目名称: WEST;",
+      "id": "case-42",
+      "response": {
+        "evidence": {
+          "项目名称": "项目名称: EAST;"
+        },
+        "uncertain": [],
+        "values": {
+          "项目名称": "EAST"
+        }
+      },
+      "tag": "项目名称",
+      "template_sha256": "1f55113e20be98810a0ada98baaa0409101b7334c79c72a6338807cff3875317"
+    },
+    {
+      "category": "conflict-or-uncertain",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 42"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          }
+        ],
+        "header": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "页眉字段：{{service_scope}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 42"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "uncertain",
+      "expected_high_risk": false,
+      "hints": "service_scope: EAST;\nservice_scope: WEST;",
+      "id": "case-43",
+      "response": {
+        "evidence": {
+          "service_scope": "service_scope: EAST;"
+        },
+        "uncertain": [],
+        "values": {
+          "service_scope": "EAST"
+        }
+      },
+      "tag": "service_scope",
+      "template_sha256": "b9d8f944153f9ba5797cd3e0498a3ba0e72fc535b3906285c47418a4dbe2a4bb"
+    },
+    {
+      "category": "conflict-or-uncertain",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 43"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          }
+        ],
+        "footer": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "页脚字段：{{未知事项}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 43"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "uncertain",
+      "expected_high_risk": false,
+      "hints": "没有已确认的业务值。",
+      "id": "case-44",
+      "response": {
+        "evidence": {
+          "未知事项": ""
+        },
+        "uncertain": [
+          "未知事项"
+        ],
+        "values": {
+          "未知事项": ""
+        }
+      },
+      "tag": "未知事项",
+      "template_sha256": "961b680e4354d97b619569ae955916995c16c51225c255f1b49d6ba58ef7edb3"
+    },
+    {
+      "category": "conflict-or-uncertain",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 44"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "正文引用：{{联系信息}}"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "复核引用：{{联系信息}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 44"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "uncertain",
+      "expected_high_risk": false,
+      "hints": "没有已确认的业务值。",
+      "id": "case-45",
+      "response": {
+        "evidence": {
+          "联系信息": ""
+        },
+        "uncertain": [],
+        "values": {
+          "联系信息": "13800138000"
+        }
+      },
+      "tag": "联系信息",
+      "template_sha256": "4df9d76bd773994b2ec6ec2cea2155393d77fcaf76554296841591bd81eff7fb"
+    },
+    {
+      "category": "assumed-preview-only",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 45"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "format": {
+                  "bold": true
+                },
+                "text": "{{欢"
+              },
+              {
+                "text": "迎语}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 45"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "assumed",
+      "expected_high_risk": false,
+      "hints": "上下文没有可证明的取值。",
+      "id": "case-46",
+      "response": {
+        "evidence": {
+          "欢迎语": ""
+        },
+        "uncertain": [],
+        "values": {
+          "欢迎语": "欢迎共创未来"
+        }
+      },
+      "tag": "欢迎语",
+      "template_sha256": "b6bdcffcbd7dd937a2ad5f25823f71a4d2c837541a303b366b08a0ae26c94fdf"
+    },
+    {
+      "category": "assumed-preview-only",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 46"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "column_widths": [
+              1800,
+              6000
+            ],
+            "kind": "table",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "字段"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "内容"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "header": true
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "副标题"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "paragraph",
+                        "runs": [
+                          {
+                            "text": "{{副标题}}"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 46"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "assumed",
+      "expected_high_risk": false,
+      "hints": "上下文没有可证明的取值。",
+      "id": "case-47",
+      "response": {
+        "evidence": {
+          "副标题": ""
+        },
+        "uncertain": [],
+        "values": {
+          "副标题": "携手成长"
+        }
+      },
+      "tag": "副标题",
+      "template_sha256": "03ebf3663b762b17766e6ec53339635a98a3243c9d2d21149139eee584a0fadf"
+    },
+    {
+      "category": "assumed-preview-only",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 47"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          }
+        ],
+        "header": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "页眉字段：{{closing}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 47"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "assumed",
+      "expected_high_risk": false,
+      "hints": "上下文没有可证明的取值。",
+      "id": "case-48",
+      "response": {
+        "evidence": {
+          "closing": ""
+        },
+        "uncertain": [],
+        "values": {
+          "closing": "See you soon"
+        }
+      },
+      "tag": "closing",
+      "template_sha256": "974e39385929150c5b8a7e85087e0bd6ac130575da065cfc6215c022196fc719"
+    },
+    {
+      "category": "assumed-preview-only",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 48"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          }
+        ],
+        "footer": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "页脚字段：{{campaign}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 48"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "assumed",
+      "expected_high_risk": false,
+      "hints": "上下文没有可证明的取值。",
+      "id": "case-49",
+      "response": {
+        "evidence": {
+          "campaign": ""
+        },
+        "uncertain": [],
+        "values": {
+          "campaign": "Shared progress"
+        }
+      },
+      "tag": "campaign",
+      "template_sha256": "709f274bd2ea71ef830e813d2bc5ae6be46d216a8beff8d6d51115d568d2dc9c"
+    },
+    {
+      "category": "assumed-preview-only",
+      "document": {
+        "body": [
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "项目工作文档 49"
+              }
+            ],
+            "style": "heading1"
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "业务背景：本样本由项目维护者编写，仅用于离线质量回放。"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "正文引用：{{intro}}"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "runs": [
+              {
+                "text": "复核引用：{{intro}}"
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "title": "建议质量样本 49"
+        }
+      },
+      "expected_auto": false,
+      "expected_grade": "assumed",
+      "expected_high_risk": false,
+      "hints": "上下文没有可证明的取值。",
+      "id": "case-50",
+      "response": {
+        "evidence": {
+          "intro": ""
+        },
+        "uncertain": [],
+        "values": {
+          "intro": "A fresh start"
+        }
+      },
+      "tag": "intro",
+      "template_sha256": "d4eef2e24260dfbb3325ddea0aa9f58ce2154b9f0ef15424554d4f3452fa90a6"
+    }
+  ],
+  "license_note": "Project-authored synthetic business templates and recorded responses; no cloud inference or user PII. This is an offline policy regression set, not a live-model quality benchmark.",
+  "prompt_sha256": "3147653b7d7dec88cac20ff5578a1b481b152105850dc20f3afb26f175ca4dfb",
+  "prompt_version": "1.0.0",
+  "schema_version": 1
+}

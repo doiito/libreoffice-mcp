@@ -1,0 +1,37 @@
+[package]
+name = "lomcp-cli"
+description = "Local validation CLI for the lomcp native DOCX engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "lomcp"
+path = "src/main.rs"
+
+[dependencies]
+docx-template.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+lomcp-runtime.workspace = true
+lomcp-server.workspace = true
+lomcp-config.workspace = true
+lomcp-job-store.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+mimalloc.workspace = true
+zip.workspace = true
+roxmltree.workspace = true
+lomcp-workspace.workspace = true
+lomcp-suggest.workspace = true
+rustix.workspace = true
+
+[lints]
+workspace = true
+
+[target.'cfg(all(target_os = "linux", target_env = "musl"))'.dependencies]
+mimalloc.workspace = true
+lomcp-allocator-policy.workspace = true

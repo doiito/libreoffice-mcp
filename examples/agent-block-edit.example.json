@@ -1,0 +1,15 @@
+{
+  "op": "edit_blocks",
+  "input": "template.docx",
+  "expected_input_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "edits": [
+    {
+      "target": {"kind": "paragraph", "part": "word/document.xml", "paragraph": 0},
+      "expected_text": "Original paragraph",
+      "position": "after",
+      "blocks": [{"kind": "paragraph", "runs": [{"text": "New reviewed content"}]}]
+    }
+  ],
+  "mode": "async",
+  "idempotency_key": "reviewed-block-insertion-v1"
+}

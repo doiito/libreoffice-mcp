@@ -1,0 +1,2 @@
+# Official SDK, used only by the Agent client example and its integration gate.
+mcp==2.3.0

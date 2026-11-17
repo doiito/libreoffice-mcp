@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "version": "1.0.0",
+      "system": "1.0.0/system.txt",
+      "sha256": "3147653b7d7dec88cac20ff5578a1b481b152105850dc20f3afb26f175ca4dfb"
+    }
+  ]
+}

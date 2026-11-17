@@ -1,0 +1,5 @@
+[
+  {"id":"list-1","values":{"items":{"type":"list","value":["第一份文档的第一项","第一份文档的第二项"]}}},
+  {"id":"list-2","values":{"items":{"type":"list","value":["第二份文档的第一项","第二份文档的第二项"]}}},
+  {"id":"list-3","values":{"items":{"type":"list","value":["第三份文档的唯一项目"]}}}
+]

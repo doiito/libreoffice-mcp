@@ -1,0 +1,65 @@
+[workspace]
+members = ["crates/docx-template", "crates/lomcp-cli", "crates/workspace", "crates/job-store", "crates/lomcp-config", "crates/lo-bridge", "crates/lomcp-runtime", "crates/mcp-server", "crates/lomcp-installer", "crates/lomcp-suggest", "crates/allocator-policy"]
+resolver = "2"
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.94"
+license = "MIT OR Apache-2.0"
+version = "0.1.0"
+
+[workspace.dependencies]
+docx-template = { path = "crates/docx-template", version = "0.1.0" }
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = { version = "=1.0.145", features = ["arbitrary_precision", "raw_value"] }
+sha2 = "=0.10.9"
+thiserror = "=2.0.18"
+zip = { version = "=9.1.3", default-features = false, features = ["deflate"] }
+roxmltree = "=0.21.1"
+proptest = "=1.10.0"
+tempfile = "=3.27.0"
+cap-std = "=4.0.3"
+cap-fs-ext = "=4.0.3"
+rustix = { version = "=1.1.6", features = ["fs", "process", "event"] }
+rusqlite = { version = "=0.41.1", features = ["bundled", "limits"] }
+ulid = { version = "=3.0.0", features = ["serde"] }
+lomcp-workspace = { path = "crates/workspace", version = "0.1.0" }
+lomcp-job-store = { path = "crates/job-store", version = "0.1.0" }
+lomcp-config = { path = "crates/lomcp-config", version = "0.1.0" }
+lo-bridge = { path = "crates/lo-bridge", version = "0.1.0" }
+lomcp-runtime = { path = "crates/lomcp-runtime", version = "0.1.0" }
+lomcp-suggest = { path = "crates/lomcp-suggest", version = "0.1.0" }
+lomcp-server = { path = "crates/mcp-server", version = "0.1.0" }
+rmcp = { version = "=3.8.0", default-features = false, features = ["server", "transport-io"] }
+base64 = "=0.22.1"
+image = { version = "=0.25.10", default-features = false, features = ["png", "jpeg"] }
+crc32fast = "=1.5.3"
+regex = { version = "=1.12.4", default-features = false, features = ["std", "unicode"] }
+unicode-normalization = "=0.1.26"
+mimalloc = { version = "=0.1.52", default-features = false, features = ["v2", "local_dynamic_tls", "no_thp"] }
+lomcp-allocator-policy = { path = "crates/allocator-policy", version = "0.1.0" }
+tokio = { version = "=1.54.1", features = ["rt-multi-thread", "macros", "io-util", "process", "sync", "time"] }
+toml = "=1.1.8"
+reqwest = { version = "=0.13.5", default-features = false, features = ["rustls-no-provider", "stream"] }
+bytes = "=1.12.1"
+futures-util = "=0.3.34"
+chrono = { version = "=0.4.45", default-features = false, features = ["std", "serde"] }
+rustls = { version = "=0.23.46", default-features = false, features = ["std", "ring"] }
+zeroize = "=1.9.1"
+object_store = { version = "=0.12.5", default-features = false, features = ["aws"] }
+url = "=2.5.8"
+sqlx-core = { version = "=0.8.6", default-features = false, features = ["_rt-tokio", "_tls-rustls-ring-webpki"] }
+sqlx-postgres = { version = "=0.8.6", default-features = false, features = ["rust_decimal"] }
+sqlx-mysql = { version = "=0.8.6", default-features = false, features = ["rust_decimal"] }
+rust_decimal = { version = "=1.43.0", default-features = false, features = ["std"] }
+log = "=0.4.34"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = "warn"
+
+[profile.release]
+lto = "thin"
+strip = true

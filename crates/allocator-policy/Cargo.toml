@@ -1,0 +1,11 @@
+[package]
+name = "lomcp-allocator-policy"
+description = "Pinned mimalloc v2 memory-reclamation policy for static musl executables"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lints.rust]
+unsafe_code = "allow"

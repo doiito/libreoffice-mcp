@@ -1,0 +1,19 @@
+{
+  "repository": "github.com/doiito/agent_sandbox",
+  "commit": "ce9a4282e3e659fbe4d90dd88eddc0da42043ca4",
+  "required_backend": "firecracker-linux",
+  "source_files": {
+    "internal/sandbox/types.go": "4ef180b51f26bf67e8090e859a5a7f1ab005bc8c4fbb190afc320834054578b6",
+    "internal/sandbox/http.go": "5a45088b33342a52833eec2defaf05b4156cae822a53601dd5935952d0fd2b14",
+    "internal/sandbox/launcher.go": "45e12022e7b910f217d052c1fb77e52c090c2bbe89757dd4069ffe260feb9864",
+    "internal/sandbox/backend_linux.go": "d58013d1f28ae858190823b83c16149f5200a654d571f1a7a89651267b62b9c2",
+    "linux-guest/src/main.rs": "4adc6815e6b1ee8b4da4053683388f74dd4b86a9cd25ccb23acac6488394dbe4",
+    "deploy/linux-guest-rootfs.Dockerfile": "7c494758d296b251f4eb7f58abdb4640f5a2ff044cef8f2bd6d63d8f23e405b5"
+  },
+  "observed_api_limits": {
+    "http_request_bytes": 1048576,
+    "inline_input_total_bytes": 524288,
+    "stdout_bytes": 1048576
+  },
+  "document_channel_status": "requires extension; does not meet full 50 MiB service input or artifact requirements"
+}

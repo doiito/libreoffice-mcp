@@ -1,0 +1,37 @@
+{
+  "producer": "Pillow 12.3.0",
+  "license": "Project generated synthetic pixels; MIT OR Apache-2.0",
+  "encoding": {
+    "quality": 90,
+    "progressive": true,
+    "subsampling": 0,
+    "optimize": false
+  },
+  "fixtures": [
+    {
+      "file": "progressive-rgb.jpg",
+      "sha256": "ed9db213d39d368281fb88177b4eca78a04853fc71c3ac428030c9e46faa8efe",
+      "mode": "RGB",
+      "width": 16,
+      "height": 8,
+      "uniform_source_pixel": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "progressive-cmyk.jpg",
+      "sha256": "2a893d96d780dbadb7e6d8bf0c908caee6f33654b36104af8c45ca44908e9994",
+      "mode": "CMYK",
+      "width": 16,
+      "height": 8,
+      "uniform_source_pixel": [
+        0,
+        255,
+        255,
+        0
+      ]
+    }
+  ]
+}

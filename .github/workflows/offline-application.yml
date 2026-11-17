@@ -1,0 +1,96 @@
+name: Dual architecture offline application
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A maintained runner supplies the reviewed parent source, both GCC 14.2.0
+# toolchains, Rust 1.98.1 and targets, Cargo cache, locked wheelhouses, Docker
+# base, QEMU assets and local RustFS/MinIO, PostgreSQL/MariaDB acceptance services. No ARM hardware
+# or binfmt registration is needed. Services/images are prepared offline.
+jobs:
+  application:
+    runs-on: [self-hosted, Linux, X64, lomcp-offline-builder]
+    timeout-minutes: 45
+    env:
+      CARGO_HOME: ${{ github.workspace }}/test-runtime/cargo-home
+      CCACHE_DIR: ${{ github.workspace }}/test-runtime/ccache
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Stage reviewed offline inputs and install the locked test client
+        shell: bash
+        run: |
+          : "${LOMCP_OFFLINE_INPUTS:?configure the runner offline input directory}"
+          mkdir -p test-runtime/assets test-runtime/cargo-home/registry test-runtime/tools
+          cp -R -- "$LOMCP_OFFLINE_INPUTS/offline-wheels" test-runtime/assets/agent-wheels
+          cp -R -- "$LOMCP_OFFLINE_INPUTS/arm-qemu-assets" test-runtime/assets/arm-qemu
+          cp -R -- "$LOMCP_OFFLINE_INPUTS/cargo-home/registry/." test-runtime/cargo-home/registry/
+          cp -- "$LOMCP_OFFLINE_INPUTS/qemu-aarch64-static" test-runtime/tools/qemu-aarch64-static
+          python3.11 -m venv .venv-agent
+          .venv-agent/bin/python -m pip install --no-index --only-binary=:all: --require-hashes --find-links test-runtime/assets/agent-wheels/x86_64 -r examples/agent-requirements.txt
+          echo "$GITHUB_WORKSPACE/.venv-agent/bin" >> "$GITHUB_PATH"
+      - name: Requirement and explicit user gates
+        run: |
+          python3 scripts/traceability.py --check
+          python3 scripts/agent_delivery_gate.py
+      - name: Verify parent reference and pinned compilers
+        run: python3 scripts/offline_release.py check-toolchain
+      - name: SQL99 source debt, three-engine storage semantics and disposable database cleanup
+        run: |
+          python3 scripts/sql99_gate.py
+          python3 scripts/sql99_engine_contract.py --postgres-container "${LOMCP_TEST_POSTGRES_CONTAINER:-udkp-postgres}" --mariadb-container "${LOMCP_TEST_MARIADB_CONTAINER:-dqc-mariadb}"
+          python3 scripts/sql99_schema_contract.py --postgres-container "${LOMCP_TEST_POSTGRES_CONTAINER:-udkp-postgres}" --mariadb-container "${LOMCP_TEST_MARIADB_CONTAINER:-dqc-mariadb}"
+      - name: Static TLS client builds and ARM QEMU functional tests
+        run: python3 scripts/verify_document_client_arch.py
+      - name: Static suggestion components and real ARM QEMU protocol/quality checks
+        run: python3 scripts/verify_llm_component_arch.py
+      - name: Durable LLM ledger, native process loss and ARM SQLite migrations
+        run: python3 scripts/verify_suggestion_budget_arch.py
+      - name: Journalled Provider Runner, real HTTP and ARM cancellation/receipt accounting
+        run: python3 scripts/verify_suggestion_runner_arch.py
+      - name: Static IO activity, SQLite contention and actual ARM QEMU ownership tests
+        run: python3 scripts/verify_io_activity_arch.py
+      - name: Build both static application and installer targets offline
+        run: python3 scripts/offline_release.py build --arch all
+      - name: Verify actual musl mimalloc and equivalent document workload performance
+        run: python3 scripts/verify_musl_allocator.py
+      - name: Package both architectures and locked Agent dependencies
+        run: python3 scripts/package_offline.py
+      - name: ARM build and real ARM Linux QEMU functional gate
+        run: python3 scripts/arm_qemu_functional.py
+      - name: ARM QEMU direct RustFS and MinIO storage workflows
+        run: python3 scripts/arm_qemu_functional.py --s3-provider all
+      - name: Native x64 disconnected installation and recovery
+        run: python3 scripts/offline_acceptance.py --arch x86_64 --require-native
+      - name: Retain application snapshots and exact evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lomcp-offline-application-${{ github.sha }}
+          if-no-files-found: error
+          retention-days: 30
+          path: |
+            test-results/sql99/*.json
+            test-results/sql99-schema/*.json
+            test-results/io-activity/targets/**/*.json
+            test-results/io-activity/targets/**/*.log
+            test-results/musl-allocator/result.json
+            test-results/musl-allocator/*-stats.txt
+            test-results/llm-suggestions/architectures.json
+            test-results/llm-suggestions/quality-*.json
+            test-results/llm-suggestions/verifications/**/*.json
+            test-results/llm-suggestions/verifications/**/*.log
+            test-results/llm-suggestions/durable-budget-architectures.json
+            test-results/llm-suggestions/durable-budget-*.log
+            test-results/llm-suggestions/durable-budget/verifications/**/*.json
+            test-results/llm-suggestions/durable-budget/verifications/**/*.log
+            test-results/llm-runner/architectures.json
+            test-results/llm-runner/target-*.log
+            test-results/offline-release/packages.json
+            test-results/offline-release/SHA256SUMS
+            test-results/offline-release/*.run
+            test-results/offline-build/application-build.json
+            test-results/offline-acceptance/result.json
+            test-results/arm-qemu-functional/result.json
+            test-results/arm-qemu-functional/result-rustfs.json
+            test-results/arm-qemu-functional/result-minio.json

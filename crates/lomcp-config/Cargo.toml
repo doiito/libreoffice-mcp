@@ -1,0 +1,23 @@
+[package]
+name = "lomcp-config"
+description = "Validated operator configuration shared by the MCP service and worker pools"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+thiserror.workspace = true
+lomcp-workspace.workspace = true
+lomcp-suggest.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

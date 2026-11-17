@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "scope": "Target Agent contract; runtime availability must be discovered from the live MCP service",
+  "tools": {
+    "lo_template": [
+      "list",
+      "analyze",
+      "validate"
+    ],
+    "lo_fill": [
+      "fill",
+      "generate",
+      "preview"
+    ],
+    "lo_convert": [],
+    "lo_document": [
+      "info",
+      "extract_text",
+      "bookmarks",
+      "edit",
+      "merge",
+      "diff",
+      "create",
+      "save",
+      "save_as",
+      "open",
+      "list",
+      "edit_blocks"
+    ],
+    "lo_spreadsheet": [
+      "read",
+      "write"
+    ],
+    "lo_presentation": [
+      "info",
+      "fill"
+    ],
+    "lo_pdf": [
+      "merge",
+      "split",
+      "render_page",
+      "watermark"
+    ],
+    "lo_job": [
+      "status",
+      "result",
+      "cancel",
+      "list"
+    ]
+  },
+  "resources": [
+    "lomcp://config",
+    "lomcp://templates",
+    "lomcp://templates/{sha256}/tags",
+    "lomcp://jobs/{id}",
+    "lomcp://outputs/{id}",
+    "lomcp://documents/{job_id}/text{?cursor}",
+    "lomcp://documents/{job_id}/bookmarks{?cursor}",
+    "lomcp://diagnostics/io"
+  ],
+  "required_workflows": [
+    "explicit_fill",
+    "batch_reuse_analysis",
+    "idempotent_recovery",
+    "job_cancel",
+    "structured_failure",
+    "pagination",
+    "parallel_firecracker_conversion",
+    "native_document_info_and_paged_extraction",
+    "reference_bookmark_and_plain_range_text_edit",
+    "native_document_lifecycle",
+    "shared_template_readonly_fill",
+    "durable_llm_preview_confirmation_generate",
+    "durable_s3_recovery_and_terminal_retry",
+    "atomic_document_block_edit",
+    "structural_bookmark_block_edit",
+    "native_docx_rich_aggregate"
+  ],
+  "sandbox_backend": "firecracker-linux",
+  "main_service_input_limit_bytes": 52428800,
+  "artifact_required_fields": [
+    "id",
+    "sha256",
+    "size_bytes",
+    "media_type"
+  ],
+  "fill_summary_fields": [
+    "filled_count",
+    "unfilled_count",
+    "defect_count"
+  ],
+  "analysis_version_fields": [
+    "template_sha256",
+    "engine_revision",
+    "policy_revision"
+  ]
+}

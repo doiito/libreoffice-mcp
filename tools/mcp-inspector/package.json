@@ -1,0 +1,10 @@
+{
+  "name": "lomcp-mcp-inspector-gate",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Pinned independent stdio MCP Inspector used only for acceptance",
+  "devDependencies": {
+    "@modelcontextprotocol/inspector": "2.5.0",
+    "node": "22.19.0"
+  }
+}

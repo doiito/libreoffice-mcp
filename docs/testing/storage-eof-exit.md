@@ -1,0 +1,18 @@
+# 存储关闭异常跟踪
+
+状态：待定位，影响完整RustFS/S3生产验收，不豁免发布门禁。
+
+2026-10-30，冻结二进制SHA256为dc14d07d86f1d7d7b40272a1150521c32da341cf0dfa4bb846a4ddb87693aba2。RustFS首次正式组合回归在真实输出PUT被代理暂挂、向MCP stdin发送EOF后，服务返回非零退出码。旧夹具没有记录退出错误类别，不能推断为SHUTDOWN_TIMEOUT或协议错误，也不能认定已修复。首次日志保留于test-results/s3-storage/budget-providers-final.log。
+
+已补充固定错误类别和耗时诊断；之后同一二进制的定向时限流程、20次上传在途EOF（最长约80毫秒）、RustFS完整故障链、MinIO完整生命周期和故障链以及本地四套流程均通过，尚未重现首次异常。通过结果分别记录，不能覆盖首次失败。测试准备与周期维护的竞态、关闭重复等待已完成任务句柄的问题另有修复与单元验证，不将它们当作本次非零退出的既定原因。
+
+复用入口：`.venv-agent/bin/python scripts/s3_budget_cases.py --provider rustfs --stress-eof 20`，或完整`scripts/rustfs_storage_e2e.py --provider all --with-faults`。只在新建隔离bucket内执行，成功路径通过EOF及wait观察退出，不发送SIGTERM/SIGKILL。下一步需在完整故障上下文中捕获异常类别及阶段，再按实际原因补回归；不通过放宽关闭时限或接受任意非零退出消除失败。
+
+
+2026-10-30后续检查点：已增加有类型的生命周期错误、任务阶段和有界stderr诊断。另通过受控写锁发现执行器在异步线程写心跳的问题，已隔离至blocking线程；这不证明历史异常同因。最终新二进制为1648429c5b5f4f47c312cc2ad18c462e85cd39bf7a995f06d1065066c3a5555f，两后端锁负例均在1.003秒返回精确超时并恢复同一作业。正式完整RustFS故障链在暂挂上传的五秒进度断言处失败，并发观察到高宿主I/O压力；未进入原EOF位置，不能算旧异常已修复或全矩阵通过。MCP剩余同步元数据与取消析构接线按ADR-0024继续跟踪。见[新记录](evidence/b3-service-lifecycle.json)。
+
+元数据统一跟踪实施后新增两个未返回查询，复现了另一条具体失败：8d989c0a418f14a1a910978c665195ef608a9a7a848f4ae0040bbce9083030ab在1.802秒EOF观察窗口内没有退出，夹具最终以SIGKILL清理。记录保留于test-results/s3-storage/metadata-eof-before-fix.json及同名log。锁定rmcp源码的Closed分支先排空响应最多5秒，旧接线等待其结束后才启动Runtime.close；这是本负例的明确控制流原因，不能据此追认首次历史EOF同因。
+
+修正为EOF/SDK结束即并行启动运行时关闭与协议排空，公开blocking等待在shutdown时解除等待但保留实际操作计数；协议超时作为MCP_DRAIN_TIMEOUT失败退出。1b540474cf52111685d716607f68236d6c68aeb33e7d82f5516b81589be1ed46定向验证在1.003秒以精确SHUTDOWN_TIMEOUT退出，诊断保留两个metadata_query，重启同一作业成功且只有一份保存文档。首次历史异常继续open，完整矩阵结果另行绑定最终二进制。
+
+最终相同二进制已通过RustFS和MinIO完整故障链（包含原EOF位置及新SQL查询负例），两后端负例分别1.002/1.003秒精确失败，正常EOF均要求0。本轮成功和修正前失败一并记录在[元数据接线证据](evidence/b3-metadata-io.json)，不能由未重现首次异常推导其既定原因。

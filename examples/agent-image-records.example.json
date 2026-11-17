@@ -1,0 +1,32 @@
+[
+  {
+    "id": "image-case-001",
+    "values": {
+      "客户": "示例客户",
+      "portrait": {
+        "type": "image",
+        "value": {
+          "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAADklEQVR4nGP4z8AAQg0AD3oDfnfpf5cAAAAASUVORK5CYII=",
+          "license_note": "项目生成的测试像素，允许用于验收"
+        }
+      },
+      "photo": {
+        "type": "image",
+        "value": {
+          "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAADklEQVR4nGP4z8AAQg0AD3oDfnfpf5cAAAAASUVORK5CYII=",
+          "license_note": "项目生成的测试像素，允许用于验收",
+          "width_emu": 914400,
+          "height_emu": 914400
+        }
+      },
+      "rows": {
+        "type": "rows",
+        "value": [
+          {
+            "行名": "示例行"
+          }
+        ]
+      }
+    }
+  }
+]

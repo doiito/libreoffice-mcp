@@ -1,0 +1,15 @@
+[
+  {
+    "id": "case-001",
+    "values": {
+      "客户": "示例客户",
+      "明细": {
+        "type": "rows",
+        "value": [
+          {"名称": "服务费", "金额": {"type": "number", "value": "9007199254740993.005"}, "已确认": {"type": "bool", "value": true}},
+          {"名称": "材料费", "金额": {"type": "number", "value": "123.45"}, "已确认": {"type": "bool", "value": false}}
+        ]
+      }
+    }
+  }
+]

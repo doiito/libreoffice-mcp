@@ -1,0 +1,886 @@
+{
+  "schema_version": 1,
+  "scope": "source-derived declaration catalogue; not JSON Schema or hardware acceptance",
+  "source_tree_sha256": "5653c0f64e056a5b6c529caab94b9dfb3b8a079b9728772502e5e194245195ed",
+  "base_archive_sha256": "0633cda1c3885246ee62e234c1fe8f1f66262f35593429e2702b053d8193b897",
+  "patch_sha256": "555b6dd3a56d2c46f80ab59cb7f507c0e3a08fa624517bba57cec5a594f3fd27",
+  "base_file_count": 2534,
+  "http_routes": [
+    "GET /v1/document-jobs/{id}",
+    "GET /v1/document-jobs/{id}/artifacts/{index}",
+    "GET /v1/document-policy",
+    "POST /v1/document-jobs",
+    "POST /v1/document-jobs/cancel",
+    "POST /v1/document-jobs/lookup",
+    "POST /v1/document-jobs/{id}/cancel"
+  ],
+  "constants": {
+    "documentRequestProtocol": "osv-document/v2",
+    "documentGuestProtocol": "fc-agent/v2-documents",
+    "documentArtifactProtocol": "fc-artifact/v1",
+    "documentRPCProtocol": "osv-document-launcher/v2",
+    "DocumentContentType": "application/vnd.osv.document-stream",
+    "DocumentBrokerHeader": "X-Document-Broker-ID",
+    "DocumentTenantHeader": "X-Document-Tenant-Scope",
+    "documentInputFileLimit": 52428800,
+    "documentInputTotalLimit": 67108864,
+    "documentFileLimit": 536870912,
+    "documentChunkLimit": 1048576,
+    "documentHeaderLimit": 262144
+  },
+  "declarations": {
+    "DocumentRequest": [
+      {
+        "field": "protocol",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "broker_id",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "tenant_scope",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "idempotency_key",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "runtime_revision",
+        "go_type": "string",
+        "optional": true
+      },
+      {
+        "field": "run",
+        "go_type": "RunRequest",
+        "optional": false
+      },
+      {
+        "field": "inputs",
+        "go_type": "[]DocumentFile",
+        "optional": false
+      },
+      {
+        "field": "outputs",
+        "go_type": "[]DocumentOutputSpec",
+        "optional": false
+      }
+    ],
+    "RunRequest": [
+      {
+        "field": "entrypoint",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "backend",
+        "go_type": "string",
+        "optional": true
+      },
+      {
+        "field": "artifact_manifest_sha256",
+        "go_type": "string",
+        "optional": true
+      },
+      {
+        "field": "args",
+        "go_type": "[]string",
+        "optional": true
+      },
+      {
+        "field": "environment",
+        "go_type": "map[string]string",
+        "optional": true
+      },
+      {
+        "field": "cwd",
+        "go_type": "string",
+        "optional": true
+      },
+      {
+        "field": "stdin",
+        "go_type": "[]byte",
+        "optional": false
+      },
+      {
+        "field": "memory_mib",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "vcpus",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "timeout_ms",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "network",
+        "go_type": "string",
+        "optional": true
+      },
+      {
+        "field": "input_files",
+        "go_type": "[]InputFile",
+        "optional": true
+      }
+    ],
+    "DocumentStatus": [
+      {
+        "field": "idempotency_sha256",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "broker_id",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "tenant_scope",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "id",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "state",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "request_sha256",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "runtime_revision",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "created_at",
+        "go_type": "time.Time",
+        "optional": false
+      },
+      {
+        "field": "completed_at",
+        "go_type": "*time.Time",
+        "optional": true
+      },
+      {
+        "field": "cleanup_confirmed",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "cancel_requested",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "submission_fenced",
+        "go_type": "bool",
+        "optional": true
+      },
+      {
+        "field": "code",
+        "go_type": "string",
+        "optional": true
+      },
+      {
+        "field": "duration_ms",
+        "go_type": "int64",
+        "optional": false
+      },
+      {
+        "field": "files",
+        "go_type": "[]DocumentFile",
+        "optional": true
+      }
+    ],
+    "DocumentPolicy": [
+      {
+        "field": "broker_id",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "tenant_scope",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "protocol",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "backend",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "runtime_revision",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "max_input_file_bytes",
+        "go_type": "int64",
+        "optional": false
+      },
+      {
+        "field": "max_input_total_bytes",
+        "go_type": "int64",
+        "optional": false
+      },
+      {
+        "field": "max_output_total_bytes",
+        "go_type": "int64",
+        "optional": false
+      },
+      {
+        "field": "max_chunk_bytes",
+        "go_type": "int64",
+        "optional": false
+      },
+      {
+        "field": "max_concurrent",
+        "go_type": "int",
+        "optional": false
+      }
+    ],
+    "DocumentFile": [
+      {
+        "field": "path",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "size_bytes",
+        "go_type": "int64",
+        "optional": false
+      },
+      {
+        "field": "sha256",
+        "go_type": "string",
+        "optional": false
+      }
+    ],
+    "DocumentOutputSpec": [
+      {
+        "field": "path",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "max_bytes",
+        "go_type": "int64",
+        "optional": false
+      }
+    ],
+    "DocumentChunk": [
+      {
+        "field": "broker_id",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "tenant_scope",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "job_id",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "index",
+        "go_type": "int",
+        "optional": false
+      },
+      {
+        "field": "file",
+        "go_type": "DocumentFile",
+        "optional": false
+      },
+      {
+        "field": "offset",
+        "go_type": "int64",
+        "optional": false
+      },
+      {
+        "field": "length",
+        "go_type": "int64",
+        "optional": false
+      },
+      {
+        "field": "chunk_sha256",
+        "go_type": "string",
+        "optional": false
+      }
+    ],
+    "CapabilityReport": [
+      {
+        "field": "remote_inference_policy",
+        "go_type": "*InferenceCapabilities",
+        "optional": true
+      },
+      {
+        "field": "port_forward_policy",
+        "go_type": "*PortPolicy",
+        "optional": true
+      },
+      {
+        "field": "code_runtime",
+        "go_type": "*SignedCodeRuntime",
+        "optional": true
+      },
+      {
+        "field": "code_languages",
+        "go_type": "[]string",
+        "optional": true
+      },
+      {
+        "field": "template_id",
+        "go_type": "string",
+        "optional": true
+      },
+      {
+        "field": "network_fetch_policy",
+        "go_type": "*EgressPolicy",
+        "optional": true
+      },
+      {
+        "field": "protocol",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "backend",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "workload",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "stage",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "guest_result_protocol",
+        "go_type": "string",
+        "optional": false
+      },
+      {
+        "field": "artifact_authenticated",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "artifact_manifest_protocol",
+        "go_type": "string",
+        "optional": true
+      },
+      {
+        "field": "artifact_manifest_sha256",
+        "go_type": "string",
+        "optional": true
+      },
+      {
+        "field": "allowed_entrypoints",
+        "go_type": "[]string",
+        "optional": false
+      },
+      {
+        "field": "methods",
+        "go_type": "[]string",
+        "optional": false
+      },
+      {
+        "field": "features",
+        "go_type": "CapabilityFeatures",
+        "optional": false
+      },
+      {
+        "field": "limits",
+        "go_type": "CapabilityLimits",
+        "optional": false
+      }
+    ],
+    "CapabilityFeatures": [
+      {
+        "field": "session_artifacts",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "remote_inference",
+        "go_type": "bool",
+        "optional": true
+      },
+      {
+        "field": "inference_billing",
+        "go_type": "bool",
+        "optional": true
+      },
+      {
+        "field": "port_preview",
+        "go_type": "bool",
+        "optional": true
+      },
+      {
+        "field": "code_contexts",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "network_fetch",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "session_listing",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "session_timeout_update",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "interactive_stdin",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "one_shot_job",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "argv",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "stdout",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "stderr",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "exit_code",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "timeout",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "cancellation",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "input_files",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "stdin",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "environment",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "working_directory",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "streaming_output",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "persistent_workspace",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "sessions",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "background_commands",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "session_environment",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "session_working_directory",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "session_files",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "file_watch",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "recursive_file_watch",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "file_watch_entry",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "network_egress",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "pause_resume",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "snapshots",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "port_forward",
+        "go_type": "bool",
+        "optional": false
+      },
+      {
+        "field": "warm_pool",
+        "go_type": "bool",
+        "optional": false
+      }
+    ],
+    "CapabilityLimits": [
+      {
+        "field": "session_artifact_count",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "session_artifact_max_bytes",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "session_artifact_read_bytes",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "session_artifact_entries",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "session_artifact_depth",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "session_artifact_path_bytes",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "preview_grants",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "preview_grant_ids",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "preview_ttl_ms",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "preview_requests",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "preview_request_bytes",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "port_connections",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "port_connection_ids",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "port_frame_bytes",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "port_max_bytes",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "port_timeout_ms",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "port_tenant_connections",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "code_contexts",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "code_execution_ids",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "code_source_bytes",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "code_output_bytes",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "code_event_page",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "file_watch_active",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "file_watch_history",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "file_watch_events",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "file_watch_bytes",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "file_watch_page",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "file_watch_directories",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "session_max_lifetime_ms",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "session_list_page_max",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "command_input_chunk_bytes",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "command_input_total_bytes",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "command_input_requests",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "max_concurrent",
+        "go_type": "int",
+        "optional": false
+      },
+      {
+        "field": "max_arguments",
+        "go_type": "int",
+        "optional": false
+      },
+      {
+        "field": "max_argument_bytes",
+        "go_type": "int",
+        "optional": false
+      },
+      {
+        "field": "max_env_entries",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "max_env_bytes",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "max_stdin_bytes",
+        "go_type": "int",
+        "optional": true
+      },
+      {
+        "field": "max_input_files",
+        "go_type": "int",
+        "optional": false
+      },
+      {
+        "field": "max_input_bytes",
+        "go_type": "int",
+        "optional": false
+      },
+      {
+        "field": "max_output_bytes",
+        "go_type": "int",
+        "optional": false
+      },
+      {
+        "field": "max_timeout_ms",
+        "go_type": "int",
+        "optional": false
+      },
+      {
+        "field": "min_memory_mib",
+        "go_type": "int",
+        "optional": false
+      },
+      {
+        "field": "max_memory_mib",
+        "go_type": "int",
+        "optional": false
+      },
+      {
+        "field": "max_vcpus",
+        "go_type": "int",
+        "optional": false
+      },
+      {
+        "field": "session_max_ttl_ms",
+        "go_type": "int",
+        "optional": false
+      },
+      {
+        "field": "session_file_max_bytes",
+        "go_type": "int",
+        "optional": false
+      },
+      {
+        "field": "command_history",
+        "go_type": "int",
+        "optional": false
+      },
+      {
+        "field": "command_output_events",
+        "go_type": "int",
+        "optional": false
+      },
+      {
+        "field": "command_output_bytes",
+        "go_type": "int",
+        "optional": false
+      }
+    ]
+  },
+  "cli_flags": {
+    "osv-sandboxd": [
+      "config",
+      "doctor",
+      "require-production"
+    ],
+    "osv-sandbox-launcher": [
+      "allowed-uid",
+      "config",
+      "socket-gid",
+      "socket-uid"
+    ]
+  },
+  "reusable_layout": {
+    "agent_environment": ".venv-agent",
+    "sandbox_sources": "test-runtime/sandbox-overlays",
+    "sandbox_development": "test-runtime/sandbox-updates",
+    "go_cache": "test-runtime/go-cache",
+    "cargo_cache": "test-runtime/cargo-home",
+    "guest_build": "test-runtime/sandbox-channel-target",
+    "agent_wheels": "test-runtime/assets/agent-wheels",
+    "arm_qemu_assets": "test-runtime/assets/arm-qemu"
+  }
+}

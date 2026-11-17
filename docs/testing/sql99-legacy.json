@@ -1,0 +1,981 @@
+{
+  "schema_version": 1,
+  "adr": "0036",
+  "captured_at": "2026-11-02",
+  "scope": "Pre-existing SQLite SQL only; immutable migration debt, not SQL99 approval",
+  "owner": "database adapter migration (ADR-0036)",
+  "entries": [
+    {
+      "path": "crates/job-store/src/migration.rs",
+      "kind": "inline-sql",
+      "sha256": "06b857f23e77f854d6d909c6387cec3119f592c59be8f2c47b05eeac9ecb65d0",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/migration.rs",
+      "kind": "inline-sql",
+      "sha256": "1cab958f72b4ef0be568166aff1d09900e454fe0584f62e7413834af97e6608e",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/migration.rs",
+      "kind": "inline-sql",
+      "sha256": "24fcb6558d6807867f89d2f3576d978aa8167ba11fd23c8484ca22a5821d702f",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/migration.rs",
+      "kind": "inline-sql",
+      "sha256": "5b9bb40c39b399bd211c842d755669cd745e42ba64ae27879a4384cef33d59e7",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/migration.rs",
+      "kind": "inline-sql",
+      "sha256": "bbd9d51c7fbd31ca4332a050878f390a8ff95afb015378141470ba310cc55ea2",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/migration.rs",
+      "kind": "inline-sql",
+      "sha256": "e0427074af08e6f9855aa1f9acab30451995a69534cba85f0a025ba4eac67838",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/schema.sql",
+      "kind": "sqlite-schema",
+      "sha256": "ef61c26b242ae919aa963c75772f6f5659df757b971c1ceec98ad194f22bae8c",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/schema_v1.sql",
+      "kind": "sqlite-schema",
+      "sha256": "d6e79767d53916a69afc88717e3cf3d6797da22917bbcbe99095109725b4c31b",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/schema_v2.sql",
+      "kind": "sqlite-schema",
+      "sha256": "5054df2af6bfe14b3586e785d6fb0dbd311864dd2d5edd39d3b99e969a9c026e",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/schema_v3.sql",
+      "kind": "sqlite-schema",
+      "sha256": "4246961428311cf2060e1a5e914ebf201b04170f2404eff8c1410490e589bf3a",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/schema_v3_additions.sql",
+      "kind": "sqlite-schema",
+      "sha256": "602495b32cbcff2dbc49c42b3d6b3aaba9b667ce82a46e347dea8d6469a22044",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/schema_v4.sql",
+      "kind": "sqlite-schema",
+      "sha256": "52608b6acce21d17feaa28e14c0ac03f9f5d81ca0fa0020608fd5a06821ad263",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/schema_v4_additions.sql",
+      "kind": "sqlite-schema",
+      "sha256": "6dfb6e3f44afa57cbcae3391ecee46e929349bc45fe64f65a594389534800ed4",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/schema_v5.sql",
+      "kind": "sqlite-schema",
+      "sha256": "f1260ff0320ef1969867d55997844e202ac77332e56321f6b48f223aec72aa7e",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/schema_v5_additions.sql",
+      "kind": "sqlite-schema",
+      "sha256": "2016621449ae41c979c211ca1c12a888c0ce8a00c7805eaadc591becb3a865ab",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/schema_v6.sql",
+      "kind": "sqlite-schema",
+      "sha256": "ef61c26b242ae919aa963c75772f6f5659df757b971c1ceec98ad194f22bae8c",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/schema_v6_additions.sql",
+      "kind": "sqlite-schema",
+      "sha256": "c586dc633e31db19d9b3979c8c3027179c3e7b009196d92d548b4d7c4ef030c6",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/documents.rs",
+      "kind": "inline-sql",
+      "sha256": "016d6d9f362939d708e433df4de1b50cdf0125743c25378aea7da73d86941a18",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/documents.rs",
+      "kind": "inline-sql",
+      "sha256": "10c71972f54d3e1af1f0333faf3226453fec19461fcb2e28ec3df0aef9f756b4",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/documents.rs",
+      "kind": "inline-sql",
+      "sha256": "12b572cc2074ffdb491a043f2f0f38dcbd8ce58e1ebca0ff0ba4553b17b80463",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/documents.rs",
+      "kind": "inline-sql",
+      "sha256": "14033fe87b53502dca45ce28f5f89d6e6404792642d2feace7c787acb8b618c9",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/documents.rs",
+      "kind": "inline-sql",
+      "sha256": "19a0436f767ca624c28e12dd8bbb7fc8ba367b5a2e8605754c7c1291a9d9dbcb",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/documents.rs",
+      "kind": "inline-sql",
+      "sha256": "1cbc8aab46a18c7ae031f6841fc6f45d3ad4ca9c7ff1e74b20e45b7925f3ca1a",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/documents.rs",
+      "kind": "inline-sql",
+      "sha256": "1fec25639ce5db857e4565c2e4a7b49e914f92b286ea847fb7d13ed62ecfb00d",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/documents.rs",
+      "kind": "inline-sql",
+      "sha256": "211270abed857974933c7873a6300e4a60744bcb28517305c85c03d3d5e33f7b",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/documents.rs",
+      "kind": "inline-sql",
+      "sha256": "30a10970f811d508473cf517b41985d76413f496d483d9cd621b9021941d3f49",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/documents.rs",
+      "kind": "inline-sql",
+      "sha256": "7a25fd91f824e23d788effc60bc1672556c480457599e72333e2feb0dfc62dd5",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/documents.rs",
+      "kind": "inline-sql",
+      "sha256": "7a34fa0b91b5f789cb1b6d8a2571097a1fdc41d0084ea6310abe258e4602cdf2",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/documents.rs",
+      "kind": "inline-sql",
+      "sha256": "81ccf9561750b43a9fe1f0704f7cbe318ddff1f3de2f8023045098d8c2f1dc4b",
+      "count": 2
+    },
+    {
+      "path": "crates/job-store/src/store/documents.rs",
+      "kind": "inline-sql",
+      "sha256": "9b74c0f260f3feed0c7bd218e47e2be13c65ab905e82a409c91496d194c14e46",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/documents.rs",
+      "kind": "inline-sql",
+      "sha256": "bb1a7f9e1ec665783b2e5321c65a00727ef0ec3ed90773c62f47985c3c5d49ac",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/documents.rs",
+      "kind": "inline-sql",
+      "sha256": "d0e694af2e9e054db85483723864c0d107112bccd443b9142976a1289f9fa461",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/documents.rs",
+      "kind": "inline-sql",
+      "sha256": "dd5a88fc7c79083537d61f39b5cf67e8f0e11e6b63392d84ee220768ce52f7b6",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/documents.rs",
+      "kind": "inline-sql",
+      "sha256": "f013caa8c80ff90951692503ef87e2f03e3407c11768fea514cea9bfa95e6ca2",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/documents.rs",
+      "kind": "inline-sql",
+      "sha256": "fde62d91647a7a61a604914c7440ea574bfadd732f317766f0cb1a89328bfc1a",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage/cas.rs",
+      "kind": "inline-sql",
+      "sha256": "0c0afce9aa2f0cd86896748775f965ebb2d2a27e5533eab64adcf6c3e439a4ca",
+      "count": 2
+    },
+    {
+      "path": "crates/job-store/src/store/storage/cas.rs",
+      "kind": "inline-sql",
+      "sha256": "23ad7e08a90bbe85780544997b5c875873dca7c9031277470572857dcefb5fce",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage/cas.rs",
+      "kind": "inline-sql",
+      "sha256": "2b62367cb76f26f2db6326e9ee9bba75be976048a8959528c7b59c1683039b5b",
+      "count": 2
+    },
+    {
+      "path": "crates/job-store/src/store/storage/cas.rs",
+      "kind": "inline-sql",
+      "sha256": "2ce96a7b2fc9d6d779c9e931ef6bc7c00acb8394e213cd9f0c87f03fe9df0f66",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage/cas.rs",
+      "kind": "inline-sql",
+      "sha256": "367a16ad9296de973bf2e6c53989f2bec8813d4111a75d929451335790beeec5",
+      "count": 3
+    },
+    {
+      "path": "crates/job-store/src/store/storage/cas.rs",
+      "kind": "inline-sql",
+      "sha256": "61bf0c563577bf514295a99052c74bf1cbc64c24ce8126c65003ff7b80b61131",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage/cas.rs",
+      "kind": "inline-sql",
+      "sha256": "78ae1de55e228542c026045c21f4352e6f9e3e3afac1537dee949530176cd53c",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage/cas.rs",
+      "kind": "inline-sql",
+      "sha256": "81ccf9561750b43a9fe1f0704f7cbe318ddff1f3de2f8023045098d8c2f1dc4b",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage/cas.rs",
+      "kind": "inline-sql",
+      "sha256": "885769a368ac25923e46021a010f8b470fccb1111f79b38bbcf36b378b90bbe3",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage/cas.rs",
+      "kind": "inline-sql",
+      "sha256": "915747ffe58545feafe5aa6ba044bc92182589eb492c6cbff430d98123a5f3bc",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage/cas.rs",
+      "kind": "inline-sql",
+      "sha256": "99d9edd8843ac66987f3557ec4d84607ec8d8564539217afdc83cd3fcab29df8",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage/cas.rs",
+      "kind": "inline-sql",
+      "sha256": "ab594fd59c47248c291bd4af153ddc53b84d9c8f8fa77d649f5008c0e796df07",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage/cas.rs",
+      "kind": "inline-sql",
+      "sha256": "ad768429ab8a385f34d1caba08a54bbe72e92dc977f88e6aaab85d2bb82eaf4f",
+      "count": 2
+    },
+    {
+      "path": "crates/job-store/src/store/storage/cas.rs",
+      "kind": "inline-sql",
+      "sha256": "afae99337777420a21b6b1f9b95f310059e99bbbeb5b02d607a25ab2b7ec1ccb",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage/cas.rs",
+      "kind": "inline-sql",
+      "sha256": "cca05ffc849e92134653365b0a9135452bc24c26fb91800d2168e5ebb7285603",
+      "count": 2
+    },
+    {
+      "path": "crates/job-store/src/store/storage/cas.rs",
+      "kind": "inline-sql",
+      "sha256": "e54f3f28c1c7679286b2994567356fceeec64a5a9f89b18b9fa334e57e590905",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage/fences.rs",
+      "kind": "inline-sql",
+      "sha256": "0450fabe68b860e38679d7069f8baa73576f28e0da48be8bf9ea8bce67cbdc04",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage/fences.rs",
+      "kind": "inline-sql",
+      "sha256": "21c788624848495b3709f2bb1a2a9153e16d04e6c231c1cda3060af62be6f838",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage/fences.rs",
+      "kind": "inline-sql",
+      "sha256": "28d81d899d6df272b7bf787bbcb826c676e61dde5b2f63c589e1138654cf1206",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage/fences.rs",
+      "kind": "inline-sql",
+      "sha256": "651a80dac42f83fa5586af9729959ebf18c5b76230cc6a7046f893bbdd1090db",
+      "count": 2
+    },
+    {
+      "path": "crates/job-store/src/store/storage/fences.rs",
+      "kind": "inline-sql",
+      "sha256": "83526d8eb3300f61a182578554ebdaabb7ac2761ce515bebcdd32975007a355b",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage/fences.rs",
+      "kind": "inline-sql",
+      "sha256": "e219008a629e94a0362331a5ed869658ca47513c405ca356eb6187cd28dddac8",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage/fences.rs",
+      "kind": "inline-sql",
+      "sha256": "e69e5ff6059deb6a0e53974b07fa078a22f9c852fbb1f2beb2e10a4287b93cfb",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage/fences.rs",
+      "kind": "inline-sql",
+      "sha256": "f7d644f14dd96c12473d8a87fdaff27ad21a35cbea83d3068e23a5ad759d64f1",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage.rs",
+      "kind": "inline-sql",
+      "sha256": "1c287ff48ccf86f60719266d05bcfbbfc9619a3c775bd765486503cc80cbf398",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage.rs",
+      "kind": "inline-sql",
+      "sha256": "1fa52e7670a87ee96056a48f04fa15776f7b425cc683fd27356a3c5632dac51a",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage.rs",
+      "kind": "inline-sql",
+      "sha256": "2b62367cb76f26f2db6326e9ee9bba75be976048a8959528c7b59c1683039b5b",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage.rs",
+      "kind": "inline-sql",
+      "sha256": "2ce96a7b2fc9d6d779c9e931ef6bc7c00acb8394e213cd9f0c87f03fe9df0f66",
+      "count": 2
+    },
+    {
+      "path": "crates/job-store/src/store/storage.rs",
+      "kind": "inline-sql",
+      "sha256": "367a16ad9296de973bf2e6c53989f2bec8813d4111a75d929451335790beeec5",
+      "count": 2
+    },
+    {
+      "path": "crates/job-store/src/store/storage.rs",
+      "kind": "inline-sql",
+      "sha256": "63708c65214479e0ce3f91712f667c75e20b81b2cae90327460894fddfd38a4d",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage.rs",
+      "kind": "inline-sql",
+      "sha256": "651a80dac42f83fa5586af9729959ebf18c5b76230cc6a7046f893bbdd1090db",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage.rs",
+      "kind": "inline-sql",
+      "sha256": "66607784775dfbd9ba33ff9ffdda2c22a8645df5c50367fe5b3dfb262daa7d21",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage.rs",
+      "kind": "inline-sql",
+      "sha256": "6ac7970f575bc1dce48130c51c15928d0f05ac087c98e6039c1f519ff4e360f1",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage.rs",
+      "kind": "inline-sql",
+      "sha256": "702f10ecfd803b274070f5b1ecff8fe9a532eb494903f60169e49abb16db832c",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage.rs",
+      "kind": "inline-sql",
+      "sha256": "8315c3b4dc1c88ce3c334c8481cb6af30430d557a2c3b14b26e101a12a474431",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage.rs",
+      "kind": "inline-sql",
+      "sha256": "8dc7fe06e978b7ec4c962b5f9eb22279c20c8e0478ccf342331e9d79970b8909",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage.rs",
+      "kind": "inline-sql",
+      "sha256": "a143e0bb01fb3ea50551c789c259b7480d308bf10f799401972b4262212de1f2",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage.rs",
+      "kind": "inline-sql",
+      "sha256": "a211ce104014ca292c496d2c67c44cf620f820f03d3847b33a268877c0d274ca",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage.rs",
+      "kind": "inline-sql",
+      "sha256": "a97403b9eaf57650003ccc0fb01f4cd48f57da9141ea346b7ae17c9f49dd5f65",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage.rs",
+      "kind": "inline-sql",
+      "sha256": "b3b198743772a476ef36b9992e38190f1e841498401ee37e5a6a17935115eb6f",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage.rs",
+      "kind": "inline-sql",
+      "sha256": "cca05ffc849e92134653365b0a9135452bc24c26fb91800d2168e5ebb7285603",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage.rs",
+      "kind": "inline-sql",
+      "sha256": "e69e5ff6059deb6a0e53974b07fa078a22f9c852fbb1f2beb2e10a4287b93cfb",
+      "count": 2
+    },
+    {
+      "path": "crates/job-store/src/store/storage.rs",
+      "kind": "inline-sql",
+      "sha256": "ea45aca0985d71da0152ace1b6daee3f00e5e15685e9c9f5a6cf8a268004e8a3",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/storage.rs",
+      "kind": "inline-sql",
+      "sha256": "ff8ff8f9d28067b5180b300ebd7b0081d5f00f234cda6c0ccad1f68544747015",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "061cd98fff7df3191f48ba21f0f487048191e7f9cb19321f15c766e84b9166ea",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "102cc2a1491806a88e65992af77694161f60ba1b714cb0b2e600a800b456b286",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "145d37fb7aa7a4713d40cd95b765cf9582091aa0e98c56a6c0bf0eb77c5e86df",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "1617dec5a4d2325e99a25950de258de0da9c6a67c90ab10fd2c17a0d14a56255",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "191f8fef621217808f511df23771908e6ffc6dd4b75a2f9dda935f60048a475e",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "2b28dd6d83cb27368896769cd63abbed22e00481e8d1b176fd42226fcb5736c0",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "2b6cad81d1d70305e376d4c723f2d0209b3d87ea24bd3e660e1816ab9bb5b421",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "2c85cbf4bd883b150801a9fcf6c096acb74379c40827a08d035d640e9e759878",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "357ff9c88168257dd0fb2e3922bd5c8ca1f242c6e8755ef49958cab3c348f6f3",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "3830c7be5e680be53004dedb8cc68cb76769ed0b189a05ac397701cea3e12195",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "48c8552e6890a5bd2b634b31d5b3fc1deddbc731c1252965080a1a74df89403c",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "529f9f92f4e679d46d9becbb93852e8b3746d277a1e205d89e0e2e82cea49803",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "644da12aa1da39490b8e4818d065e9be359dfb3ab9a970aad49e37fb49b79596",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "743294a800300e701f7a27f1fc6372b48887ae9af8c5e6ff1870e9bb65795b02",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "7516d1ecbc4c149cf3131a122915ae810d3076947c194307f1ab167d8e772256",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "76760cf7419ec39031408ddc782e85aef0b6f9ab84dc458b42261c51b0eb4ed5",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "79f37c3a13798a7fe56e7e1bfbd288ba01010e41bd994d41f524c4aa343c8b51",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "8c0e08634f01ed57ceabcae083b4312bf115a0d44c74aa23bb2915a82958058a",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "8e316a334b13c26603ebdbe724169cb748fe8956f8a0dc52609390ce4bd149fd",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "8e68d995db262b73f00da6f3a8f2a7bdb5fa45e03a4b5473080de1095222d4d7",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "953122fd81cdcc8fdc767977f324a4c1f1c0135b34ca9843877ae75cf0c2e831",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "9792324496d6e25a40916602b8ecbc687fbfd68fd280a9610e60da7229244900",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "ae5f3f7be203bdd93ec7b4388af9e79925c1dd4e7e779c23f09aad5f0b04877e",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "c472d81ceda8c9898b5c5752b66b27c6b769dfc92149a02264141e5302e53a31",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "d0a67b3840b610a40791a21c493a7d80888cdc76bce7daeb013996a64482b517",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "ea2a89a3c98eba11d0d43a55f11657b587a1f56879aed9312f1ea095fb8c70d6",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store/suggestions.rs",
+      "kind": "inline-sql",
+      "sha256": "f7c586711792ab19263baa6650ff83077c5bd7d2cc9add269243b724cc3989a9",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "14e05c786e6d93a9852f9867c5ae77bb2979286978e3b7cbbf63c81c36a53b1b",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "178326b3a2fa07fe150e7830cec246f6db357ae3e9f6cffb8faf3739148c4b6a",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "1cbc8aab46a18c7ae031f6841fc6f45d3ad4ca9c7ff1e74b20e45b7925f3ca1a",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "1f39cf57f0222bf0ecedd48c30b4fb527c96bae6d574d82276e9dd5a5d37b7f2",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "1f9d381127788f0d0f56f33e23e5ef706ac67e9dd223cbe4a4203e3dd4a2bc60",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "21db62932f413b4b804e489fe14f6d818e4478429373c48de0d28dad4e9a91b6",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "242973e964322f583e25556f9b3875930df883eb612f6abdcbc4df60511b1a43",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "24b7c17e9a502a8c9623869796eb415b5dfed3a0d9d111daa8b1ef284a9e848a",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "300ec54073e36575e641fece440a91fe33f818808288ae72595e98112a9ac8bd",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "30ddb6ddf206b6ec66c13dedebd1d36a44b6f5eaccd23b8ccd4b7ac5811f4499",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "30f47d744f3881acc8ad63e21a7f7b566d01c7673b39c9df62a363da27527af3",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "311692f1d27d4401431416dbd93022502a8f561e6c5246d5b121193979da0b33",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "3379a787180f0b254b66d3819c62c920c2f4e89d0db4abcbd2ce697bed52d4fd",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "3881852a6c9125faea85a73f0b6318b0386f3e801f2de52fcb7c863f19128dd7",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "4a1261a219f4899d90d7911c8816e07f4b5ca4b336da99401633f4f940d023b9",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "4d55a77266fe7be3e39c437602462027fb67256bb3cecae2c842bfb2b8542fed",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "4f5114f14c254eeb0ba1ab7004771610224e45955d19e80c6664ef686f411161",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "532ff341803c446831cf353240e43037b4f98ea67f0a0998f55637fe246e7bd8",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "66607784775dfbd9ba33ff9ffdda2c22a8645df5c50367fe5b3dfb262daa7d21",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "6fcd0dda3ff2bf387f3b082c3994f9e433cf4b21ce39d32f58f4120aa054251d",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "7104653d556bd78095c7e2c501aefd0f5b1bd6a0262cc81c19f1b07c8d25cde2",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "75d969201666ceebff397862f6a8b8d2eec57903f8ffbfbe0095a39cb3576f19",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "788a9e4d6e57caf2443fb6f78d6b99a12daf71b7f33a374b152bfcb3e47d6838",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "7ac978593d0ea445f5ef7b54f7cb7bb0bb591cfb87dc037d09edccca6db86549",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "7ea647b8f6399a03606fc9172b21897f011565c1ec8018aea51eb209115793e2",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "8ad1342abb5c5fc58a6889ac93edcd4683a8dc4a7b704b9c082c1273d8a80b68",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "8da7b34d7725e7b5ab3455e86e21652404ed08a36aa8176d4021a8da7b2efbe3",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "8e63a560563441acabf9d542d1fee37f64f59f3cac2d84e61b1ed55c28595179",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "91bd6320c2cd71d129304eee03dcb305f76f879e71efda85c1fd511d019a9d73",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "92cec04058df786a603b3a631ce0bca8259f2bd83ddcc5f5ae66e1aa11a80636",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "93403ed9bc694689aa2c0c5cf8ad23096e548292fb68a9c890795e4464ed029d",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "9a5eaa7d3b0f11db706288cfc56cba94ee6e888a63a788fa0127af63d59eff48",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "a570e0449132cc268c215c6b2b2b62bbf4ba45f62515438172c8173c6d911796",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "a6d98c8dc4f7f5421034b7cb1c7241efe8e153352dfeef41ca87e99de67f45a6",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "aa485c03707a3245d345030a04216ff93ca135c5db3ef5a5ac12a16c1ee9e6ce",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "b62c3c87a05605e5a2ec283aef029429027f054edf5808eda16c34b362ad3fee",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "b8b32d658556517714b0311e405ffd791bf56de51d76c63f47f5822a678cd47d",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "b9291848e1e6175702149e6fc88da7c0e3d6dd40703c0b13ef0776d2a550d4e6",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "c0a994cd551250e1c4ee566e612237801694d15b868c357c51a1937054194a9d",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "c21fff1dea8cab2b5d33f21a187befd59cf7318858d8f844e4e268095c22bcce",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "c6a4845e2cc7d99f6594161668133eb62a5e57ac8676a1ecab7df4372a3e8228",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "c785be64498c422605dd090b8542ae2c5da3fb5528b7b40b7d13c68169058188",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "cc294819da380967932fe99aa74d6602a4a66835f0897f05df99347dc0fb123c",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "cca05ffc849e92134653365b0a9135452bc24c26fb91800d2168e5ebb7285603",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "d593f1920bf3f26edfe3a6bad93d53aa2a765266d88d2cab18959db4226b45f5",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "d5e16263d70b1358e1909286e388903e6ea61e4275b08d724cfe83fc0cb7b3bb",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "dd8f746f056976a64068ee97bb27ebd452dfb8720a0c1495ef9ef3fad62f1cff",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "e73ebe5c5051d14e4673f0d2c3fb92fcd06fc216d7266abf12d863b10cdfb44e",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "f70fa8a6d770a45c2e6879ceea1fe28176ae0c02fb4f95f9aa941edddc8b8070",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "f9ac8b3d5481d9a228cac7952d81e4d1da440cc3bc3ecf6dbbaa4263405e067f",
+      "count": 1
+    },
+    {
+      "path": "crates/job-store/src/store.rs",
+      "kind": "inline-sql",
+      "sha256": "feb34e2e655a8c9d751f02e2b59adbd803bf4f4f0e59d7648f816aaa1e9caa94",
+      "count": 1
+    },
+    {
+      "path": "crates/lomcp-runtime/src/suggestions/tests.rs",
+      "kind": "inline-sql",
+      "sha256": "89ad4ca6c54a8144d053915ed6df623fd33ce97e4621450f9e1d629137eb726c",
+      "count": 1
+    },
+    {
+      "path": "crates/lomcp-runtime/src/suggestions/tests.rs",
+      "kind": "inline-sql",
+      "sha256": "930a7770399087898ae6ac96ce5375048117486e06b21da4523d2c3c75113c32",
+      "count": 2
+    },
+    {
+      "path": "crates/lomcp-runtime/src/suggestions/tests.rs",
+      "kind": "inline-sql",
+      "sha256": "bc32e3b67c199e6f64445e4b0b827507e08e262ab21940e1900632d096eccf57",
+      "count": 2
+    },
+    {
+      "path": "crates/lomcp-runtime/src/suggestions/tests.rs",
+      "kind": "inline-sql",
+      "sha256": "c5ebc56a32eeee0f58357b4d432ef8d82cf8d7d41200ce3694fc2bafec5cd943",
+      "count": 1
+    },
+    {
+      "path": "crates/lomcp-runtime/src/suggestions/tests.rs",
+      "kind": "inline-sql",
+      "sha256": "d2b365ff4bb631e5521ccb129fd3bb631c1ab6a890204fd41a4358f94a91465b",
+      "count": 2
+    }
+  ]
+}

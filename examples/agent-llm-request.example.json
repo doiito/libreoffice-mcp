@@ -1,0 +1,12 @@
+{
+  "template": "contract-template.docx",
+  "tags": ["customer_name", "amount"],
+  "hints": "Only include operator-approved context for these exact fields.",
+  "priorities": {
+    "customer_name": "high",
+    "amount": "normal"
+  },
+  "confirmed_values": {
+    "amount": "1000.00"
+  }
+}

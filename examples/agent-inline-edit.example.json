@@ -1,0 +1,13 @@
+{
+  "op": "edit",
+  "input": "document.docx",
+  "expected_input_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "edits": [{
+    "target": {"kind":"range", "part":"word/document.xml", "paragraph":0, "start_byte":0, "end_byte":6},
+    "expected_text":"原文",
+    "replacement":"新文字\n第二行\t补充",
+    "format":{"bold":true,"color":"123456","half_points":24}
+  }],
+  "mode":"async",
+  "idempotency_key":"edit-reviewed-document-v1"
+}

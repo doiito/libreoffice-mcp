@@ -1,0 +1,24 @@
+# Operator configuration. Endpoint, bucket, prefix and credentials are never
+# accepted from an MCP request or included in the public config resource.
+[database]
+backend = "sqlite"
+
+[server]
+startup_timeout_secs = 60
+maintenance_timeout_secs = 5
+shutdown_timeout_secs = 15
+
+[workspace]
+root = "./lomcp-s3-data"
+max_upload_mb = 50
+artifact_retention_days = 7
+
+[storage]
+backend = "s3"
+endpoint = "https://s3.example.invalid"
+bucket = "lomcp-documents"
+region = "us-east-1"
+prefix = "production/document-service"
+credentials_file = "./s3-credentials.json"
+allow_http = false
+timeout_secs = 30

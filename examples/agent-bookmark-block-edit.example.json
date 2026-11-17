@@ -1,0 +1,28 @@
+{
+  "op": "edit_blocks",
+  "input": "Common-template.docx",
+  "expected_input_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "edits": [
+    {
+      "target": {
+        "kind": "bookmark",
+        "part": "word/document.xml",
+        "name": "ReviewedSection"
+      },
+      "expected_text": "原第一段\n原第二段",
+      "position": "replace",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "runs": [
+            {
+              "text": "审核后的新内容"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "mode": "async",
+  "idempotency_key": "replace-reviewed-bookmark-section-v1"
+}

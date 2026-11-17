@@ -1,0 +1,229 @@
+name: lomcp CI
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lomcp-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scope:
+    runs-on: ubuntu-latest
+    outputs:
+      core: ${{ steps.scope.outputs.core }}
+      agent: ${{ steps.scope.outputs.agent }}
+      sandbox: ${{ steps.scope.outputs.sandbox }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - name: Public source traceability (runtime acceptance evidence withheld)
+        run: python3 scripts/traceability.py --check --public-source
+      - name: Agent Skill and explicit user-scope contracts
+        run: python3 scripts/agent_delivery_gate.py
+      - name: SQL99 shared syntax and frozen SQLite migration debt
+        run: python3 scripts/sql99_gate.py
+      - name: Latest captured sandbox, protocol docs and reusable test layout
+        run: |
+          python3 scripts/sync_sandbox_contract.py --check
+          python3 -m unittest discover -s integration/osv-sandbox/tests -p 'test_*.py'
+      - name: Workflow syntax and expressions
+        env:
+          GOPROXY: https://proxy.golang.org
+          GOSUMDB: sum.golang.org
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@03d0035246f3e81f36aed592ffb4bebf33a03106 -config-file .github/actionlint.yaml -shellcheck= .github/workflows/ci.yml .github/workflows/offline-application.yml
+      - id: scope
+        shell: bash
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_REF: ${{ github.sha }}
+        run: |
+          if [ '${{ github.event_name }}' = workflow_dispatch ]; then
+            echo 'core=true' >> "$GITHUB_OUTPUT"
+            echo 'agent=true' >> "$GITHUB_OUTPUT"
+            echo 'sandbox=true' >> "$GITHUB_OUTPUT"
+          else
+            python3 scripts/ci_scope.py "$BASE_REF" "$HEAD_REF" >> "$GITHUB_OUTPUT"
+          fi
+  sandbox-channel:
+    needs: scope
+    if: needs.scope.outputs.sandbox == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CARGO_HOME: ${{ github.workspace }}/test-runtime/cargo-home
+      CCACHE_DIR: ${{ github.workspace }}/test-runtime/ccache
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: rustup toolchain install 1.98.1 --profile minimal --component rustfmt --component clippy
+      - name: Locked source replay, Go race/vet and guest Rust component checks
+        run: python3 scripts/verify_sandbox_overlay.py --allow-dependency-downloads
+      - name: Fetch locked Rust document client dependencies
+        run: cargo fetch --locked
+      - name: Rust mTLS client against the actual Go document broker
+        run: python3 scripts/verify_document_client.py
+  agent-client:
+    needs: scope
+    if: needs.scope.outputs.agent == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: examples/agent-requirements.txt
+      - name: Install hash-locked Agent client SDK
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: --index-url https://pypi.org/simple -r examples/agent-requirements.txt
+      - name: Agent client helper tests (not MCP E2E)
+        run: python -m unittest discover -s examples/tests -p 'test_*.py'
+      - name: Install pinned Rust toolchain
+        run: rustup toolchain install 1.94.1 --profile minimal
+      - name: Build actual MCP service and worker
+        run: cargo build --locked -p lomcp-cli
+      - name: Install pinned independent MCP Inspector and Node
+        run: npm ci --prefix tools/mcp-inspector --no-audit --no-fund
+      - name: Independent strict stdio MCP interoperability
+        run: python scripts/mcp_inspector_stdio.py
+      - name: In-memory diagnostic resource under actual SQL contention and full IO admission
+        run: python scripts/io_activity_e2e.py
+      - name: Bounded SDK observations before cleanup of a real writer-stalled service
+        run: python scripts/sdk_observation_e2e.py
+      - name: Real Agent MCP workflow, restart and raw protocol attacks
+        run: python scripts/agent_e2e.py
+      - name: Native DOCX info, extraction snapshots, pagination and restart
+        run: python scripts/document_operations_e2e.py
+      - name: Real reference templates, bookmark inventory and atomic text edit
+        run: python scripts/word_samples_e2e.py
+      - name: DOCX file lifecycle and shared-template copy-only fill
+        run: python scripts/document_lifecycle_e2e.py
+      - name: Explicit template blocks, concurrent Agent fills and immutable sources
+        run: python scripts/template_blocks_e2e.py
+      - name: Native image injection, anchor geometry and append-only package changes
+        run: python scripts/image_injection_e2e.py
+      - name: List values, inherited numbering and immutable templates
+        run: python scripts/template_lists_e2e.py
+      - name: Rich inline editing, controls, format locality and Agent example
+        run: python scripts/inline_edit_e2e.py
+      - name: Atomic paragraph and table block edits with immutable source
+        run: python scripts/block_edit_e2e.py
+      - name: Versioned LLM Prompt and 50-template offline quality gate
+        run: python scripts/llm_quality_gate.py
+      - name: Retain bounded diagnostic evidence, including failed startup attempts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lomcp-agent-diagnostics-${{ github.sha }}
+          path: |
+            test-results/sdk-observation/*.json
+            test-results/io-activity/*.json
+            test-results/mcp-inspector/*.json
+          if-no-files-found: warn
+          retention-days: 30
+  sql-contract:
+    needs: scope
+    if: needs.scope.outputs.core == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgresql:
+        image: postgres@sha256:42b8b8b29c8a4e933d88943e5b03001a78794905cf786e6e7634e9f2abd5a0d3
+        env:
+          POSTGRES_USER: lomcp_test
+          POSTGRES_DB: lomcp_test
+          POSTGRES_PASSWORD: lomcp-ci-session-only
+        options: >-
+          --health-cmd "pg_isready -U lomcp_test -d lomcp_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+      mariadb:
+        image: mariadb@sha256:de61fed4a40d3842f3ee09944ba52792156cfd9adf489b2cc670fc6ded28df8d
+        env:
+          MARIADB_DATABASE: lomcp_test
+          MARIADB_ROOT_PASSWORD: lomcp-ci-session-only
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Production quota, storage and recovery SQL plus failed-session cleanup on three engines
+        run: python3 scripts/sql99_engine_contract.py --postgres-container '${{ job.services.postgresql.id }}' --mariadb-container '${{ job.services.mariadb.id }}'
+      - name: Preserve every engine result including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lomcp-sql99-${{ github.sha }}
+          path: test-results/sql99/*.json
+          if-no-files-found: error
+          retention-days: 30
+  s3-storage:
+    needs: scope
+    if: needs.scope.outputs.agent == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        provider: [rustfs, minio]
+    env:
+      LOMCP_TEST_RUSTFS_CONTAINER: lomcp-ci-rustfs
+      LOMCP_TEST_MINIO_CONTAINER: lomcp-ci-minio
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Install locked Agent SDK and build service
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: --index-url https://pypi.org/simple -r examples/agent-requirements.txt
+          rustup toolchain install 1.94.1 --profile minimal
+          cargo build --locked -p lomcp-cli
+      - name: Start pinned isolated S3 implementation
+        shell: bash
+        run: |
+          if [ '${{ matrix.provider }}' = rustfs ]; then
+            docker run -d --name lomcp-ci-rustfs -p 127.0.0.1:9900:9000 -e RUSTFS_ACCESS_KEY=lomcp-ci-user -e RUSTFS_SECRET_KEY=lomcp-ci-acceptance-only rustfs/rustfs@sha256:224fbaa3512e5a299b2e096316a81226b9f5dc3cb1a7561c9660e80e179071bd rustfs /data
+          else
+            docker run -d --name lomcp-ci-minio -p 127.0.0.1:9000:9000 -e MINIO_ROOT_USER=lomcp-ci-user -e MINIO_ROOT_PASSWORD=lomcp-ci-acceptance-only minio/minio@sha256:a1ea29fa28355559ef137d71fc570e508a214ec84ff8083e39bc5428980b015e minio server /data
+          fi
+      - name: Real MCP storage lifecycle and controlled failure recovery
+        run: python scripts/rustfs_storage_e2e.py --provider '${{ matrix.provider }}' --with-faults
+      - name: Actual remote-wait and SQL-wait diagnostics through MCP
+        run: python scripts/io_activity_e2e.py --provider '${{ matrix.provider }}'
+      - name: Retain fixed-field S3 and IO evidence on success or failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lomcp-s3-diagnostics-${{ matrix.provider }}-${{ github.sha }}
+          path: |
+            test-results/s3-storage/*.json
+            test-results/io-activity/*.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Remove only this job's containers
+        if: always()
+        run: docker rm -f lomcp-ci-rustfs lomcp-ci-minio || true
+  native:
+    needs: scope
+    if: needs.scope.outputs.core == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Install pinned toolchain
+        run: rustup toolchain install 1.94.1 --profile minimal --component rustfmt --component clippy
+      - name: Native gates including real CLI E2E
+        shell: bash
+        run: bash scripts/verify.sh core --force
+      - name: Release build
+        run: cargo build --workspace --release --locked

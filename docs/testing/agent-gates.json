@@ -1,0 +1,634 @@
+{
+  "schema_version": 1,
+  "gates": [
+    {
+      "id": "parallel-config-unit",
+      "requirements": [
+        "USR-LO-PARALLEL",
+        "USR-AGENT-GATES",
+        "USR-SANDBOX-FC"
+      ],
+      "class": "unit",
+      "state": "active",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "lomcp-config",
+        "-p",
+        "lo-bridge",
+        "--locked"
+      ]
+    },
+    {
+      "id": "skill-static",
+      "requirements": [
+        "USR-AGENT-SKILL",
+        "USR-AGENT-GATES"
+      ],
+      "class": "structural",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/agent_delivery_gate.py",
+        "--skill-only"
+      ]
+    },
+    {
+      "id": "agent-client-unit",
+      "requirements": [
+        "USR-AGENT-EXAMPLE",
+        "USR-AGENT-GATES"
+      ],
+      "class": "client-unit",
+      "state": "active",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "examples/tests",
+        "-p",
+        "test_*.py"
+      ]
+    },
+    {
+      "id": "agent-mcp-e2e",
+      "requirements": [
+        "USR-AGENT-EXAMPLE",
+        "USR-AGENT-SKILL",
+        "USR-AGENT-GATES"
+      ],
+      "class": "mcp-e2e",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/agent_e2e.py"
+      ]
+    },
+    {
+      "id": "mcp-inspector-stdio",
+      "requirements": ["F-08", "MCP-04", "USR-AGENT-GATES"],
+      "class": "independent-stdio-mcp-interoperability",
+      "state": "active",
+      "command": ["python3", "scripts/mcp_inspector_stdio.py"]
+    },
+    {
+      "id": "firecracker-lo-parallel",
+      "requirements": [
+        "USR-LO-PARALLEL",
+        "USR-SANDBOX-FC",
+        "USR-SANDBOX-RELEASE",
+        "USR-AGENT-GATES",
+        "USR-OFFLINE-INSTALL",
+        "USR-OFFLINE-ARCH"
+      ],
+      "class": "firecracker-lo-e2e",
+      "state": "planned",
+      "command": [
+        "python3",
+        "scripts/firecracker_acceptance.py",
+        "--require-document-io"
+      ]
+    },
+    {
+      "id": "parent-toolchain",
+      "requirements": [
+        "USR-BUILD-TOOLCHAIN"
+      ],
+      "class": "toolchain",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/offline_release.py",
+        "check-toolchain"
+      ]
+    },
+    {
+      "id": "offline-x64-install",
+      "requirements": [
+        "USR-OFFLINE-INSTALL",
+        "USR-OFFLINE-ARCH",
+        "USR-BUILD-TOOLCHAIN"
+      ],
+      "class": "offline-install-schema-e2e",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/offline_acceptance.py",
+        "--arch",
+        "x86_64",
+        "--require-native"
+      ]
+    },
+    {
+      "id": "offline-cross-schema-restore",
+      "requirements": [
+        "DEPLOY-04",
+        "USR-OFFLINE-INSTALL"
+      ],
+      "class": "cross-schema-database-object-restore-e2e",
+      "state": "planned",
+      "command": [
+        "python3",
+        "scripts/offline_restore_acceptance.py",
+        "--all-backends",
+        "--all-object-stores"
+      ],
+      "planned_reason": "A consistent snapshot and atomic restore protocol across SQLite, PostgreSQL, MariaDB, workspace state, local objects, RustFS and MinIO has not been implemented or exercised. Same-schema package rollback is insufficient."
+    },
+    {
+      "id": "aarch64-build-qemu",
+      "requirements": [
+        "USR-OFFLINE-INSTALL",
+        "USR-OFFLINE-ARCH",
+        "USR-BUILD-TOOLCHAIN"
+      ],
+      "class": "qemu-functional-e2e",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/arm_qemu_functional.py"
+      ]
+    },
+    {
+      "id": "sandbox-release-binding",
+      "requirements": [
+        "USR-SANDBOX-RELEASE",
+        "USR-SANDBOX-LATEST",
+        "USR-DOC-SYNC"
+      ],
+      "class": "signed-release-derived-contract",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/check_sandbox_release.py",
+        "--check"
+      ]
+    },
+    {
+      "id": "workspace-sync",
+      "requirements": [
+        "USR-SANDBOX-LATEST",
+        "USR-TEST-PERSIST",
+        "USR-DOC-SYNC"
+      ],
+      "class": "source-document-layout",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/sync_sandbox_contract.py",
+        "--check"
+      ]
+    },
+    {
+      "id": "sandbox-client-contract",
+      "requirements": [
+        "USR-SANDBOX-FC",
+        "USR-LO-PARALLEL",
+        "USR-DOC-SYNC",
+        "USR-SANDBOX-LATEST"
+      ],
+      "class": "cross-language-tls-contract",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/verify_document_client.py"
+      ]
+    },
+    {
+      "id": "sandbox-client-multiarch",
+      "requirements": [
+        "USR-OFFLINE-ARCH",
+        "USR-BUILD-TOOLCHAIN"
+      ],
+      "class": "client-build-qemu-functional",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/verify_document_client_arch.py"
+      ]
+    },
+    {
+      "id": "native-docx-operations",
+      "requirements": [
+        "DOC-01",
+        "USR-DOCX-EDIT",
+        "USR-AGENT-EXAMPLE",
+        "USR-AGENT-SKILL",
+        "USR-WORD-SAMPLES"
+      ],
+      "class": "native-docx-mcp-e2e",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/document_operations_e2e.py",
+        "--require-rich-content"
+      ]
+    },
+    {
+      "id": "native-document-read",
+      "requirements": [
+        "DOC-01",
+        "USR-DOCX-EDIT",
+        "USR-AGENT-EXAMPLE",
+        "USR-AGENT-SKILL",
+        "USR-DOC-SYNC"
+      ],
+      "class": "native-document-read-mcp-e2e",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/document_operations_e2e.py"
+      ]
+    },
+    {
+      "id": "word-samples",
+      "requirements": [
+        "USR-WORD-SAMPLES",
+        "USR-DOCX-EDIT",
+        "USR-AGENT-EXAMPLE",
+        "USR-AGENT-SKILL",
+        "USR-DOC-SYNC"
+      ],
+      "class": "reference-docx-mcp-e2e",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/word_samples_e2e.py"
+      ]
+    },
+    {
+      "id": "word-samples-libreoffice",
+      "requirements": [
+        "USR-WORD-SAMPLES"
+      ],
+      "class": "offline-libreoffice-reference-consumer-e2e",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/lo_consumer_e2e.py"
+      ]
+    },
+    {
+      "id": "word-samples-consumer",
+      "requirements": [
+        "USR-WORD-SAMPLES"
+      ],
+      "class": "external-docx-consumer-acceptance",
+      "state": "planned",
+      "command": [
+        "python3",
+        "scripts/word_consumer_acceptance.py"
+      ],
+      "planned_reason": "Seven source templates and generated drafts pass package/XML MCP checks, including the safe structural-bookmark subset. A manually produced record for opening and reviewing every current manifest sample in named external consumers has not been supplied; native checks do not claim visual compatibility."
+    },
+    {
+      "id": "native-document-lifecycle",
+      "requirements": [
+        "USR-DOCX-EDIT",
+        "DOC-01",
+        "USR-FILL-COPY",
+        "USR-AGENT-EXAMPLE",
+        "USR-AGENT-SKILL",
+        "USR-DOC-SYNC"
+      ],
+      "class": "native-document-lifecycle-mcp-e2e",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/document_lifecycle_e2e.py"
+      ]
+    },
+    {
+      "id": "rustfs-storage",
+      "requirements": [
+        "USR-RUSTFS",
+        "USR-FILL-COPY",
+        "USR-OFFLINE-ARCH",
+        "USR-DOC-SYNC",
+        "JOB-03",
+        "JOB-04",
+        "OBS-01"
+      ],
+      "class": "real-rustfs-storage-mcp-e2e",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/rustfs_storage_e2e.py",
+        "--provider",
+        "all",
+        "--with-faults"
+      ]
+    },
+    {
+      "id": "aarch64-s3-qemu",
+      "requirements": [
+        "USR-RUSTFS",
+        "USR-OFFLINE-ARCH",
+        "USR-FILL-COPY",
+        "USR-DOC-SYNC"
+      ],
+      "class": "qemu-s3-functional-e2e",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/arm_qemu_functional.py",
+        "--s3-provider",
+        "all"
+      ]
+    },
+    {
+      "id": "native-template-blocks",
+      "requirements": [
+        "F-10",
+        "BLOCK-01",
+        "USR-FILL-COPY",
+        "USR-AGENT-EXAMPLE",
+        "USR-AGENT-SKILL",
+        "USR-DOC-SYNC"
+      ],
+      "class": "template-blocks-mcp-e2e",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/template_blocks_e2e.py"
+      ]
+    },
+    {
+      "id": "native-template-images",
+      "requirements": [
+        "F-11",
+        "IMAGE-01",
+        "SLA-3",
+        "USR-FILL-COPY",
+        "USR-DOCX-EDIT",
+        "USR-AGENT-EXAMPLE",
+        "USR-AGENT-SKILL",
+        "USR-DOC-SYNC"
+      ],
+      "class": "image-injection-mcp-e2e",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/image_injection_e2e.py"
+      ]
+    },
+    {
+      "id": "native-template-lists",
+      "requirements": [
+        "LIST-01",
+        "USR-DOCX-EDIT",
+        "USR-FILL-COPY",
+        "USR-AGENT-GATES"
+      ],
+      "class": "list-values-mcp-e2e",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/template_lists_e2e.py"
+      ]
+    },
+    {
+      "id": "native-inline-edit",
+      "requirements": [
+        "DOC-EDIT-INLINE",
+        "USR-DOCX-EDIT",
+        "USR-AGENT-EXAMPLE",
+        "USR-AGENT-SKILL",
+        "USR-AGENT-GATES"
+      ],
+      "class": "inline-edit-mcp-e2e",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/inline_edit_e2e.py"
+      ]
+    },
+    {
+      "id": "native-block-edit",
+      "requirements": [
+        "DOC-EDIT-BLOCKS",
+        "USR-DOCX-EDIT",
+        "USR-AGENT-EXAMPLE",
+        "USR-AGENT-SKILL",
+        "USR-AGENT-GATES"
+      ],
+      "class": "block-edit-mcp-e2e",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/block_edit_e2e.py"
+      ]
+    },
+    {
+      "id": "llm-offline-quality",
+      "requirements": [
+        "F-06",
+        "LLM-01",
+        "LLM-02",
+        "LLM-03",
+        "LLM-04",
+        "LLM-07",
+        "TEST-06",
+        "USR-AGENT-GATES"
+      ],
+      "class": "llm-offline-policy-eval",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/llm_quality_gate.py"
+      ]
+    },
+    {
+      "id": "llm-component-multiarch",
+      "requirements": [
+        "F-06",
+        "LLM-05",
+        "LLM-03",
+        "USR-OFFLINE-ARCH",
+        "USR-BUILD-TOOLCHAIN",
+        "USR-AGENT-GATES"
+      ],
+      "class": "llm-component-qemu",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/verify_llm_component_arch.py"
+      ]
+    },
+    {
+      "id": "llm-suggestions-mcp",
+      "requirements": [
+        "F-06",
+        "LLM-01",
+        "LLM-02",
+        "LLM-03",
+        "LLM-04",
+        "LLM-05",
+        "LLM-06",
+        "LLM-07",
+        "LLM-08",
+        "LLM-09",
+        "SEC-06",
+        "OBS-03",
+        "TEST-06",
+        "USR-AGENT-EXAMPLE",
+        "USR-AGENT-SKILL",
+        "USR-AGENT-GATES"
+      ],
+      "class": "llm-production-mcp-e2e",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/llm_suggestions_e2e.py"
+      ]
+    },
+    {
+      "id": "musl-mimalloc",
+      "requirements": [
+        "USR-MUSL-MIMALLOC",
+        "USR-BUILD-TOOLCHAIN",
+        "USR-OFFLINE-ARCH",
+        "USR-OFFLINE-INSTALL",
+        "USR-AGENT-GATES"
+      ],
+      "class": "musl-allocator-runtime-perf",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/verify_musl_allocator.py"
+      ]
+    },
+    {
+      "id": "llm-durable-budget",
+      "requirements": [
+        "F-06",
+        "LLM-03",
+        "LLM-05",
+        "LLM-06",
+        "JOB-04",
+        "JOB-05",
+        "USR-OFFLINE-ARCH",
+        "USR-AGENT-GATES"
+      ],
+      "class": "llm-durable-budget-qemu",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/verify_suggestion_budget_arch.py"
+      ]
+    },
+    {
+      "id": "llm-durable-runner",
+      "requirements": [
+        "F-06",
+        "F-09",
+        "LLM-03",
+        "LLM-04",
+        "LLM-05",
+        "LLM-06",
+        "SEC-06",
+        "OBS-03",
+        "JOB-04",
+        "USR-AGENT-GATES",
+        "USR-OFFLINE-ARCH"
+      ],
+      "class": "llm-durable-runner-qemu",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/verify_suggestion_runner_arch.py"
+      ]
+    },
+    {
+      "id": "llm-operator-config",
+      "requirements": [
+        "CFG-01",
+        "LLM-09",
+        "SEC-06",
+        "USR-AGENT-GATES"
+      ],
+      "class": "llm-operator-config-secret-boundary",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/verify_llm_operator_config.py"
+      ]
+    },
+    {
+      "id": "sql99-source",
+      "requirements": [
+        "USR-SQL99",
+        "USR-AGENT-GATES"
+      ],
+      "class": "sql99-source-ratchet",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/sql99_gate.py"
+      ]
+    },
+    {
+      "id": "sql99-engine-contract",
+      "requirements": [
+        "USR-SQL99",
+        "USR-AGENT-GATES"
+      ],
+      "class": "sql99-real-three-engine-contract",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/sql99_engine_contract.py"
+      ]
+    },
+    {
+      "id": "database-backends",
+      "requirements": [
+        "USR-SQL99",
+        "USR-AGENT-GATES"
+      ],
+      "class": "database-three-backend-mcp-e2e",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/database_backends_e2e.py",
+        "--require-complete"
+      ]
+    },
+    {
+      "id": "io-activity-mcp",
+      "requirements": [
+        "OBS-01",
+        "N-05",
+        "USR-AGENT-EXAMPLE",
+        "USR-AGENT-SKILL",
+        "USR-AGENT-GATES"
+      ],
+      "class": "io-activity-mcp-e2e",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/io_activity_e2e.py"
+      ]
+    },
+    {
+      "id": "sql99-schema-contract",
+      "requirements": [
+        "USR-SQL99",
+        "JOB-01",
+        "LLM-03",
+        "LLM-04",
+        "SEC-06",
+        "OBS-03"
+      ],
+      "class": "sql99-real-three-engine-schema",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/sql99_schema_contract.py"
+      ]
+    }
+  ]
+}

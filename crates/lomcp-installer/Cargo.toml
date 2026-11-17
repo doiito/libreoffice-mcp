@@ -1,0 +1,28 @@
+[package]
+name = "lomcp-installer"
+description = "Offline application bundle verification and atomic private installation"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "lomcp-install"
+path = "src/main.rs"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+cap-std.workspace = true
+cap-fs-ext.workspace = true
+tempfile.workspace = true
+rustix.workspace = true
+
+[lints]
+workspace = true
+
+[target.'cfg(all(target_os = "linux", target_env = "musl"))'.dependencies]
+mimalloc.workspace = true
+lomcp-allocator-policy.workspace = true
