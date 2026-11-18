@@ -7,7 +7,9 @@ import argparse
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
+import tempfile
 from apply_sandbox_overlay import reusable_materialization, verify_materialized, verify_upstream_if_present
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,7 +33,19 @@ def run(args):
                    LOMCP_TEST_RUNTIME=str(ROOT/"test-runtime"))
         env.setdefault("CARGO_HOME",str(ROOT/"test-runtime/cargo-home"))
         if args.allow_dependency_downloads:
-            stage = "dependency-fetch"
+            stage = "dependency-fetch-go"
+            fetch_env = dict(env, GOFLAGS="-mod=mod -buildvcs=false",
+                             GOPROXY=os.environ.get("GOPROXY", "https://proxy.golang.org"),
+                             GOSUMDB=os.environ.get("GOSUMDB", "sum.golang.org"))
+            # go mod download may append transitive checksums to go.sum. Fetch
+            # through an isolated manifest copy so the locked source stays exact.
+            with tempfile.TemporaryDirectory(prefix="sandbox-go-mod-", dir=ROOT/"test-runtime") as temporary:
+                module = Path(temporary)
+                shutil.copyfile(directory/"go.mod", module/"go.mod")
+                shutil.copyfile(directory/"go.sum", module/"go.sum")
+                subprocess.run(["go", "mod", "download", "all"], cwd=module,
+                               env=fetch_env, check=True)
+            stage = "dependency-fetch-cargo"
             subprocess.run(["cargo", "+1.98.1", "fetch", "--locked", "--manifest-path", str(guest)], env=env, check=True)
         commands = [
             ["go", "mod", "verify"],

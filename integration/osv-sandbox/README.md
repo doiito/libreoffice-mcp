@@ -18,7 +18,7 @@ python3 scripts/check_sandbox_release.py --check
 
 公开签名包与 GitHub 分支提交一致，`check_sandbox_release.py` 用公开发布清单和公钥逐架构验签，并要求派生基线与 GitHub 运行时逐文件兼容。发布版原有 48 个原生 gRPC 方法和字段编号保持兼容；文档通道使用独立、有界、双向身份固定的 REST/HTTP 流接口。Go OpenAPI 生成器合并 7 条文档路由后为 55 条路由、86 个 schema。`RunResultOutput.cleanup_confirmed` 只追加为 protobuf 字段 17。固定版本的生成器、编译描述符和已发布 ABI 检查均纳入正式重放。不能把上游签名包当成本项目派生代码的签名包。
 
-正式重放执行 Go 全包竞态测试、vet、命令构建、REST/gRPC 契约检查，以及 guest 库和 `agent-init` 的格式、严格 Clippy、离线测试。上游正式源码未包含三个仅用于其内部验证的 guest bin 源文件，因此本项目验证实际集成的库和 `agent-init` 目标。Rust 客户端另做与 Go 持久 broker 的真实 mTLS/50MiB 互通，并在 x64 与 ARM64 QEMU 下运行静态客户端测试。报告在 `test-results/sandbox-channel/`、`test-results/document-client/`，摘要与签名包绑定见 [发布版集成证据](../../docs/testing/evidence/b5-sandbox-release-integration.json)。
+正式重放执行 Go 全包竞态测试、vet、命令构建、REST/gRPC 契约检查，以及 guest 库和 `agent-init` 的格式、严格 Clippy、离线测试。CI 冷缓存先在独立模块目录按锁定 `go.mod` 和 Go 校验和数据库预取模块，并按 Cargo.lock 获取 Rust 依赖，再在关闭 Go 代理的回放阶段校验模块并运行 vendor 构建。上游正式源码未包含三个仅用于其内部验证的 guest bin 源文件，因此本项目验证实际集成的库和 `agent-init` 目标。Rust 客户端另做与 Go 持久 broker 的真实 mTLS/50MiB 互通，并在 x64 与 ARM64 QEMU 下运行静态客户端测试。报告在 `test-results/sandbox-channel/`、`test-results/document-client/`，摘要与签名包绑定见 [发布版集成证据](../../docs/testing/evidence/b5-sandbox-release-integration.json)。
 
 后续上游发布升级应从对应的干净发布源码运行 `scripts/rebase_sandbox_overlay.py --source <release-source>`，逐处审核冲突，再调用 `scripts/adopt_sandbox_snapshot.py`。源集合或摘要变化会使当前锁失败关闭；本项目不追随未发布的开发工作树。
 
