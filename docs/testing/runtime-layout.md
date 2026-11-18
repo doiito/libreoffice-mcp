@@ -70,7 +70,7 @@ python3 scripts/sync_sandbox_contract.py --check
 python3 -m unittest discover -s integration/osv-sandbox/tests -p 'test_*.py'
 ```
 
-新CI可显式传`verify_sandbox_overlay.py --allow-dependency-downloads`在独立目录按锁定 `go.mod` 和 Go 校验和数据库预取模块，并按 Cargo.lock 获取 Rust 依赖，随后以 `GOPROXY=off` 和锁定 vendor 运行组件回放；普通检查不自动下载。冷缓存仍执行 `go mod verify`，不能把缺模块当作验证通过。
+新CI可显式传`verify_sandbox_overlay.py --allow-dependency-downloads`在独立目录按锁定 `go.mod` 和 Go 校验和数据库预取模块，并按 Cargo.lock 获取 Rust 依赖，随后以 `GOPROXY=off` 和锁定 vendor 运行组件回放；普通检查不自动下载。冷缓存仍执行 `go mod verify`，不能把缺模块当作验证通过。该 sandbox release 的 Go 回放固定 1.24.2；脚本在工具链版本不符时提前拒绝，CI 使用固定提交的 setup-go 安装同一版本。
 脚本默认使用项目内Go缓存、Cargo缓存及客体target，可复用程序与缓存清理相互独立，缺失时按来源重建。
 
 更新指定sandbox时先用`snapshot_sandbox.py`取得完整且两次核对一致的最新构建源，包括guest本地`runtime-allocator`、信任根和共享协议夹具；`test_snapshot_sandbox.py`防止这些离线构建输入再次遗漏，并拒绝符号链接构建输入。之后做三方合并、自评审与受影响验证，最后用`adopt_sandbox_snapshot.py`更新锁定归档。保留上游生产配置校验、离线加载器及其他新功能。仅Git HEAD未变不能说明工作树未更新；精确版本以source_tree_sha256及归档/补丁摘要为准。上游仍在变动时，`verify_sandbox_overlay.py --component-only`和`verify_document_client.py --frozen-snapshot`可复核锁定副本，默认完整门禁仍检查实时上游并拒绝漂移。

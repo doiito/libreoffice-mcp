@@ -20,6 +20,9 @@ def run(args):
     completed = []
     lock = None
     try:
+        go_version = subprocess.check_output(["go", "version"], text=True).split()
+        if len(go_version) < 3 or go_version[2] != "go1.24.2":
+            raise ValueError("sandbox release component replay requires Go 1.24.2")
         directory,lock = reusable_materialization()
         stage = "upstream-initial"
         upstream_checked = False if args.component_only else verify_upstream_if_present(lock)

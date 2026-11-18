@@ -68,6 +68,10 @@ jobs:
           git clone --depth 1 --branch release/2026.11.17 https://github.com/doiito/agent_sandbox.git test-runtime/sandbox-github-v2026.11.17
           git -C test-runtime/sandbox-github-v2026.11.17 fetch --depth 1 origin tag v2026.11.17
           python3 scripts/check_sandbox_github_source.py --public-source
+      - uses: actions/setup-go@7a3fe6cf4cb3a834922a1244abfce67bcef6a0c5 # v6.2.0
+        with:
+          go-version: '1.24.2'
+          cache: false
       - run: rustup toolchain install 1.98.1 --profile minimal --component rustfmt --component clippy
       - name: Locked source replay, Go race/vet and guest Rust component checks
         run: python3 scripts/verify_sandbox_overlay.py --allow-dependency-downloads
