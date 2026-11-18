@@ -7,6 +7,7 @@
 - [ADR](docs/adr/README.md)：架构决策与权衡。
 - [实施记录](docs/delivery/README.md)：每批需求的设计、自评审、开发、测试和剩余工作。
 - [回归策略](docs/testing/regression-strategy.md)：按变更影响选择验证，发布前补齐外部兼容性门禁。
+- [真机使用与验收手册](docs/testing/real-machine-guide.zh-CN.md)：离线安装、Agent/DOCX 操作、模板审阅、KVM 前置与未完成门禁的记录方法。
 
 当前实现状态以需求矩阵和实施记录为准。单元测试通过不能替代 Office 兼容性、真实模板、性能或 MCP 一致性验收。
 
