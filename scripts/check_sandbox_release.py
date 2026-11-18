@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bind the derived document channel to the signed sandbox 2026.11.17 release.
+"""Bind the derived document channel to the public signed sandbox release.
 
 The upstream archives are verified in place; this project never copies or
 modifies their multi-gigabyte payloads. The result is component evidence, not
@@ -13,6 +13,7 @@ from pathlib import Path
 import subprocess
 
 from apply_sandbox_overlay import reusable_materialization, verify_upstream_if_present
+from check_sandbox_github_source import DEFAULT_CHECKOUT, check as check_github_source
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "2026.11.17"
@@ -59,10 +60,12 @@ def verified_archive(release_dir, arch, declared, version, commit, public_key, v
 def generate(release_dir):
     manifest_path = release_dir / ("release-" + VERSION + ".json")
     release = read(manifest_path)
-    need(release["protocol"] == "osv-public-release/v1" and
-         release["version"] == VERSION and release["formal_release"] is True and
-         release["release_tag"] == "v" + VERSION,
-         "sandbox formal release identity changed")
+    need(release["protocol"] == "osv-offline-public-release/v1" and
+         release["version"] == VERSION and release["raw_validation_data_included"] is False,
+         "sandbox public release identity changed")
+    github = check_github_source(Path(os.environ.get("LOMCP_SANDBOX_GITHUB_CHECKOUT", DEFAULT_CHECKOUT)).resolve())
+    need(release["source_commit"] == github["github_commit"],
+         "GitHub branch and signed public release source differ")
     source, lock = reusable_materialization()
     need(verify_upstream_if_present(lock), "published release source unavailable")
     location = os.environ.get("LOMCP_SANDBOX_RELEASE_SOURCE") or lock.get("source_directory")
@@ -71,19 +74,26 @@ def generate(release_dir):
     commit = subprocess.check_output(["git", "-C", str(original), "rev-parse", "HEAD"], text=True).strip()
     tag = subprocess.check_output(["git", "-C", str(original), "rev-parse", "refs/tags/v" + VERSION + "^{}"], text=True).strip()
     status = subprocess.check_output(["git", "-C", str(original), "status", "--porcelain"], text=True)
-    need(commit == tag == release["source_commit"] == lock["head"] and not status,
-         "sandbox release source commit/tag/cleanliness mismatch")
+    need(commit == tag == lock["head"] == github["signed_release_commit"] and not status,
+         "sandbox derived base source commit/tag/cleanliness mismatch")
     qualification = read(original / "RELEASE-QUALIFICATION.json")
     completion = read(original / "RELEASE-SOURCE-COMPLETION.json")
     need(qualification["version"] == VERSION and completion["passed"] is True and
          qualification["source_identity"] == completion["source_identity"],
          "sandbox release source qualification mismatch")
-    public_key = release_dir / ("release-" + VERSION + ".public.pem")
+    public_qualification = release["public_qualification"]
+    public_qualification_file = release_dir / public_qualification["file"]
+    need(sha(public_qualification_file) == public_qualification["sha256"] and
+         read(public_qualification_file)["passed"] is True,
+         "public release qualification changed")
+    public_key = release_dir / "release.public.pem"
+    need(sha(public_key) == release["release_public_key_sha256"],
+         "public release verification key changed")
     verifier = release_dir / Path(release["architectures"]["amd64"]["bootstrap"]).name
     need(sha(verifier) == release["architectures"]["amd64"]["bootstrap_sha256"],
          "native release verifier changed")
     archives = [verified_archive(release_dir, arch, release["architectures"][arch],
-                                 VERSION, commit, public_key, verifier)
+                                 VERSION, github["github_commit"], public_key, verifier)
                 for arch in ("amd64", "arm64")]
     openapi = read(source / "api/contracts/openapi.json")
     registry = read(source / "api/control/v1/field-numbers.json")
@@ -116,8 +126,10 @@ def generate(release_dir):
          "formal source replay omitted a required contract or runtime check")
     return {
         "schema_version": 1, "status": "component_verified", "version": VERSION,
-        "sandbox_formal_release": True, "derived_lomcp_application_release": False,
-        "source_commit": commit, "source_tree_sha256": lock["source_tree_sha256"],
+        "sandbox_public_signed_release": True, "derived_lomcp_application_release": False,
+        "source_commit": commit, "github_public_source_commit": github["github_commit"],
+        "github_runtime_compatible": github["status"] == "runtime_compatible",
+        "source_tree_sha256": lock["source_tree_sha256"],
         "base_archive_sha256": lock["base_archive_sha256"],
         "patch_sha256": lock["patch_sha256"],
         "extra_archive_sha256": lock["extra_archive_sha256"],
@@ -137,7 +149,7 @@ def generate(release_dir):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--release-dir", type=Path,
-                        default=Path(os.environ.get("LOMCP_SANDBOX_RELEASE_DIR", ROOT.parents[3] / "osv_sandbox/dist")))
+                        default=Path(os.environ.get("LOMCP_SANDBOX_RELEASE_DIR", ROOT.parents[3] / "osv_sandbox/dist/public-release-2026.11.17")))
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--write", action="store_true")
     action.add_argument("--check", action="store_true")

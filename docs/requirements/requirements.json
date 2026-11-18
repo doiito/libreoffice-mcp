@@ -3188,6 +3188,25 @@
         "docs/testing/evidence/b8-current-sqlx-offline.json",
         "docs/testing/evidence/b3-database-full-matrix.json"
       ]
+    },
+    {
+      "id": "USR-SANDBOX-GITHUB",
+      "source": "用户2026-11-18指定github.com/doiito/agent_sandbox 的 v2026.11.17 发布引用为集成来源并要求确认匹配",
+      "phase": "v1",
+      "batch": "B5",
+      "adr": [
+        "0015"
+      ],
+      "requirement": "以GitHub sandbox发布分支为公开集成来源，验证与本项目正式发布基线的兼容性",
+      "acceptance": "固定release/2026.11.17分支、v2026.11.17标签及公开提交；与签名发布源码逐文件比对，运行时/API无差异；缺失离线输入由摘要锁定的本地归档补齐；公开签名包与GitHub提交单独验签；分支或白名单变化拒绝构建，CI执行来源门禁；公开分支自身不能冒充签名包或离线独立重建证明",
+      "status": "partial",
+      "evidence": [
+        "integration/osv-sandbox/github-release-source.json",
+        "scripts/check_sandbox_github_source.py",
+        "docs/testing/evidence/b5-sandbox-github-compatibility.json",
+        "integration/osv-sandbox/README.md",
+        ".github/workflows/ci.yml"
+      ]
     }
   ],
   "baseline_sha256": "d6636adcb6c6b40c832379666869438eb44baa366c8435d81d8e0861020a3723"

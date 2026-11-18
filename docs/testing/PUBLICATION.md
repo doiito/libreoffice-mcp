@@ -7,3 +7,5 @@
 公开 CI 对 Git 索引运行 `python3 scripts/prepare_publication.py --audit-tracked`，检查跟踪路径、脱敏报告格式、私钥、私有地址与归档内的站点及业务目录痕迹。新增私有验收资源必须继续留在受控环境，并在发布前人工复核。
 
 公开源码检出没有用户模板时，模板语料相关单测和两个依赖该语料的 Agent 工作流跳过；跳过不计作模板验收通过。受控验收环境仍需提供原始语料并运行完整门禁。
+
+上游 sandbox 公开来源固定为 [GitHub `release/2026.11.17` 分支](https://github.com/doiito/agent_sandbox/tree/release/2026.11.17)及同提交标签。公开签名包与该提交绑定；本项目当前文档通道派生基线仍来自更早的完成版提交。`scripts/check_sandbox_github_source.py` 对两者的运行时和 API 做逐文件同一性检查；公开检出缺少的离线构建输入由本项目摘要锁定归档保存。公开分支更新、签名包变化或差异白名单变化都需要重新审查和验收。

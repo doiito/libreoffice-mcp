@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "repository_url": "https://github.com/doiito/agent_sandbox.git",
+  "branch": "release/2026.11.17",
+  "tag": "v2026.11.17",
+  "github_commit": "1a612a5a6c2521eb2687b6545a94521a2da0ebad",
+  "signed_release_commit": "27159328803932227dd872be8009e5d2a4634faa",
+  "github_added_files": [
+    "docs/contracts/publication-privacy.json",
+    "scripts/check-publication-privacy.py",
+    "scripts/privacy-rustc-wrapper.sh",
+    "scripts/reproducible_license_archive.py",
+    "tests/test_publication_privacy.py"
+  ],
+  "missing_from_github_allowed_prefixes": ["assets/build/", "assets/trust/"],
+  "missing_from_github_allowed_files": ["RELEASE-SOURCE.json", "RELEASE-SOURCE-COMPLETION.json"],
+  "github_changed_files": {
+    "RELEASE-QUALIFICATION.json": "6c67913e7242db6c9390f5122e9431df842f676414fa25553f001c99db60f4a4",
+    "docs/PRODUCTION.zh-CN.md": "28ee6fe8c73f32b6db1853dd860106d9a0bc0dff13b3c7574f203a81948b3521",
+    "docs/contracts/README.md": "0bc79ba0598faf07706d2c9c054910738cffd1ffe49d488562aa384ae1497778",
+    "docs/contracts/port-tunnel-v1.md": "997b8b0a0bc3ded4173ef3a781d3f1493af5c40dd233966fad556161c5419b79",
+    "docs/contracts/preview-v1.md": "6196f507c9a27792daff6b3e5095eb111dfb46f0786db73492f1351cc91d4d66",
+    "docs/contracts/warm-start-gates.json": "0930876468237685598559768adab944ff0783217ecf875ad928f165595d20e6",
+    "scripts/build-musl-guests.sh": "8e1014b53eb2ee8d7e2a0882ffaef92ff254c0dadab3ec116cf64bf27904313d",
+    "scripts/build-offline-release.sh": "a2fbfee9d3322160a1cd623993f7435987937f03d79d86b361f9ff9bb4bfedcd",
+    "scripts/linux_code_image.py": "185049de018fb08a0edba90f6b506f59931421c792f128b00bffdd3b28b40e5c",
+    "scripts/musl-cc.sh": "876c5c449e2bd66ae94ec3e5658935f6685b894aed3b07baae40d6408883f015",
+    "scripts/stage-linux-code-template.py": "770c7158a7dff3801dbd5d34ce1d87b15941f9fae3f78064079edcbf4e859ffb",
+    "scripts/stage-osv-catalog-template.py": "eb09ac66324d7f8718c2b8438704dcf5a558838e915cec1fd59951a19f77962a",
+    "scripts/verify.sh": "b21f923b67856d40aaf7dc20d4be786b25d7e245659af485725142cd2f7cf9f8"
+  }
+}

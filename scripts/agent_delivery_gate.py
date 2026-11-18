@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUIREMENTS = {"USR-LO-PARALLEL", "USR-AGENT-EXAMPLE", "USR-AGENT-SKILL", "USR-AGENT-GATES", "USR-SANDBOX-FC"}
 REQUIREMENTS |= {"USR-OFFLINE-INSTALL", "USR-OFFLINE-ARCH", "USR-BUILD-TOOLCHAIN"}
 REQUIREMENTS |= {"DEPLOY-04"}
-REQUIREMENTS |= {"USR-SANDBOX-LATEST", "USR-SANDBOX-RELEASE", "USR-TEST-PERSIST", "USR-DOC-SYNC"}
+REQUIREMENTS |= {"USR-SANDBOX-LATEST", "USR-SANDBOX-RELEASE", "USR-SANDBOX-GITHUB", "USR-TEST-PERSIST", "USR-DOC-SYNC"}
 REQUIREMENTS |= {"USR-DOCX-EDIT"}
 REQUIREMENTS |= {"USR-WORD-SAMPLES"}
 REQUIREMENTS |= {"USR-FILL-COPY","USR-RUSTFS"}
@@ -32,6 +32,7 @@ GATES |= {"parent-toolchain", "offline-x64-install", "aarch64-build-qemu", "aarc
 GATES |= {"offline-cross-schema-restore"}
 GATES |= {"workspace-sync"}
 GATES |= {"sandbox-release-binding"}
+GATES |= {"sandbox-github-source-binding"}
 GATES |= {"sandbox-client-contract", "sandbox-client-multiarch"}
 GATES |= {"native-docx-operations"}
 GATES |= {"native-document-read"}
@@ -115,6 +116,13 @@ def check(root=ROOT, release=False):
     gates = {gate["id"]: gate for gate in data["gates"]}
     need(len(gates) == len(data["gates"]) and GATES <= gates.keys(), "duplicate/missing required gates")
     release_binding = gates["sandbox-release-binding"]
+    github_binding = gates["sandbox-github-source-binding"]
+    need(github_binding["class"] == "github-source-parity"
+         and github_binding["state"] == "active"
+         and github_binding["command"] == ["python3", "scripts/check_sandbox_github_source.py"]
+         and "USR-SANDBOX-GITHUB" in github_binding["requirements"]
+         and "USR-SANDBOX-GITHUB" in release_binding["requirements"],
+         "GitHub sandbox source parity gate must remain linked to the signed release")
     need(release_binding["class"] == "signed-release-derived-contract"
          and release_binding["state"] == "active"
          and release_binding["command"] == ["python3", "scripts/check_sandbox_release.py", "--check"]

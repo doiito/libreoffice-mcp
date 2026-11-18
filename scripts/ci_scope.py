@@ -3,7 +3,7 @@
 import subprocess
 import sys
 
-SANDBOX_SCRIPTS = {"scripts/apply_sandbox_overlay.py", "scripts/verify_sandbox_overlay.py", "scripts/snapshot_sandbox.py", "scripts/refresh_sandbox_overlay.py", "scripts/adopt_sandbox_snapshot.py", "scripts/rebase_sandbox_overlay.py", "scripts/sync_sandbox_contract.py", "scripts/extend_sandbox_openapi.py", "scripts/record_latest_sandbox_merge.py", "scripts/verify_document_client.py"}
+SANDBOX_SCRIPTS = {"scripts/apply_sandbox_overlay.py", "scripts/verify_sandbox_overlay.py", "scripts/snapshot_sandbox.py", "scripts/refresh_sandbox_overlay.py", "scripts/adopt_sandbox_snapshot.py", "scripts/rebase_sandbox_overlay.py", "scripts/sync_sandbox_contract.py", "scripts/extend_sandbox_openapi.py", "scripts/record_latest_sandbox_merge.py", "scripts/verify_document_client.py", "scripts/check_sandbox_github_source.py"}
 
 
 def sandbox_source(path):

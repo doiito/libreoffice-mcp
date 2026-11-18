@@ -58,6 +58,7 @@ def render(public_source=False):
     expected |= {"USR-FILL-COPY","USR-RUSTFS"}
     expected |= {"USR-MUSL-MIMALLOC"}
     expected |= {"USR-SQL99"}
+    expected |= {"USR-SANDBOX-GITHUB"}
     require(expected <= ids, f'baseline requirements missing: {expected - ids}')
     corpus = ROOT / "tests/fixtures/adversarial-cases.json"
     if corpus.is_file():

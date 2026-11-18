@@ -69,10 +69,17 @@
     },
     {
       "id": "mcp-inspector-stdio",
-      "requirements": ["F-08", "MCP-04", "USR-AGENT-GATES"],
+      "requirements": [
+        "F-08",
+        "MCP-04",
+        "USR-AGENT-GATES"
+      ],
       "class": "independent-stdio-mcp-interoperability",
       "state": "active",
-      "command": ["python3", "scripts/mcp_inspector_stdio.py"]
+      "command": [
+        "python3",
+        "scripts/mcp_inspector_stdio.py"
+      ]
     },
     {
       "id": "firecracker-lo-parallel",
@@ -153,11 +160,26 @@
       ]
     },
     {
+      "id": "sandbox-github-source-binding",
+      "requirements": [
+        "USR-SANDBOX-GITHUB",
+        "USR-SANDBOX-RELEASE",
+        "USR-DOC-SYNC"
+      ],
+      "class": "github-source-parity",
+      "state": "active",
+      "command": [
+        "python3",
+        "scripts/check_sandbox_github_source.py"
+      ]
+    },
+    {
       "id": "sandbox-release-binding",
       "requirements": [
         "USR-SANDBOX-RELEASE",
         "USR-SANDBOX-LATEST",
-        "USR-DOC-SYNC"
+        "USR-DOC-SYNC",
+        "USR-SANDBOX-GITHUB"
       ],
       "class": "signed-release-derived-contract",
       "state": "active",
