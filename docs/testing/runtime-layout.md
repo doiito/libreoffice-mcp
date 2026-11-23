@@ -48,6 +48,8 @@
 
 2026-11-07再次清理前确认本项目没有运行中的Cargo、Rust、Go编译。执行`python3 scripts/prune_build_cache.py`先预览明确的缓存目录，再执行`python3 scripts/prune_build_cache.py --apply`。本轮只删除debug的依赖对象/增量对象/示例/构建脚本缓存、旧离线构建target、sandbox及客户端构建target、Go缓存和三个sandbox合并工作树内的guest target，共50,493,816,832分配字节（约47.0GiB）；保留`target/debug/lomcp`、锁定sandbox源码、当前及候选工作树、固定验收二进制、安装包、测试日志和证据。逐项记录见[本轮清理报告](../../test-results/maintenance/build-cache-prune.json)。共享文件系统同时有其他活动，报告中的`df`前后差值不能全部归因于本项目清理。需要再次编译时由现有脚本在项目目录重建缓存。
 
+2026-11-23再次盘点时，`test-results`在清理开始前仅有维护记录，先前离线安装包与原始验收报告已不在该目录；本轮未删除这些文件。当前真机验收必须先按源码重新构建或从可信备份恢复本轮对应的包和摘要，不能直接引用历史报告声称包仍可用。清理预览只列出`sandbox-channel-target`、`document-client-target`和`go-cache`三处可重建缓存，确认无本项目编译进程后执行`python3 scripts/prune_build_cache.py --apply`，移除7,827,664,896分配字节；报告为`test-results/maintenance/build-cache-prune-20261123T061759700342Z.json`。共享文件系统空闲量同时变化，不把全部增量归因于本项目。固定验收程序、离线依赖、锁定sandbox副本和发布仓库继续保留；缺失原始验收报告时不能仅凭当前源码引用扫描判定历史程序无用。
+
 2026-11-10采用560文件sandbox新锁且正式重放通过后，仅删除四个无文档/证据引用的失败或被替代的三方合并候选，保留当前development_worktree、规范补丁、锁及旧版history。合计移除55,353,344个分配字节；逐目录记录见[候选清理报告](../../test-results/maintenance/sandbox-merge-candidate-prune.json)。
 
 当前版KVM组件通过后，已把静态guest保留为`test-runtime/kvm-acceptance/08d2006c/artifacts/agent-init`并核对与构建报告摘要一致，再删除专用`cargo-target`中可重建的111,104,000个分配字节。内核、rootfs、验收包、测试程序、日志与原构建报告继续保留；见[构建中间产物清理记录](../../test-results/maintenance/kvm-build-intermediates-prune.json)。

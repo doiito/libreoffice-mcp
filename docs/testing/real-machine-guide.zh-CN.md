@@ -25,6 +25,8 @@ stat -c '%a %U %G' /dev/kvm
 
 在构建/受控项目目录查看 `test-results/offline-release/packages.json`，只选其中与验收机 `uname -m` 相同的**当前** `.run`。同目录可能保存历史包，不能按文件修改时间或通配符任意选包。将所选 `.run`、可信渠道提供的对应 SHA256 行和必要的合成测试脚本传送到验收机独立的 `incoming/`。公开 GitHub 源码不包含本地生成的 `.run`、外部模板、私有测试资产或原始验收报告；需要重建包时参照[离线构建说明](../../deploy/offline/BUILD.zh-CN.md)，不能将 GitHub 检出当作已签名的产品包。
 
+截至2026-11-23本项目工作区的`test-results/offline-release`已缺失；当前不可直接从该目录取包进行真机安装。先按构建说明重新生成当前源码绑定的制品，或从可信备份恢复包与原摘要并重新核验，不能拿历史文件名或报告替代当前制品。
+
 在验收机的 `incoming/` 中，只保留本轮所选包，并将其一行摘要存为 `SHA256SUMS.selected`：
 
 ```sh
