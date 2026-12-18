@@ -212,7 +212,7 @@ python3.11 -m venv .venv-agent
 
 **次 — ランタイムと互換性ゲート**
 - Firecracker/KVM/Linux LibreOffice 文書チャネルと `lo_convert` の受入
-- 実際の Word/WPS/LibreOffice での文書オープンと視覚保真マトリクス
+- 実際の Word/WPS/LibreOffice での文書オープンと表示忠実性マトリクス
 - 大規模テンプレートとバッチの性能目標および再現可能なベンチマーク
 - スキーマをまたぐバックアップ/復旧とロールバック検証
 
